@@ -40,7 +40,7 @@ def extract_with_retry(structured_llm, *, user_text: str, assistant_text: str) -
     ))
     for attempt in (1, 2):
         try:
-            return structured_llm.invoke(msg)
+            return structured_llm.invoke([msg])
         except Exception as e:
             logger.warning("extraction attempt %d failed: %s", attempt, e)
     return Extraction()

@@ -8,7 +8,8 @@ class _Stub:
         self.sequence = list(sequence)
         self.calls = 0
 
-    def invoke(self, _msg):
+    def invoke(self, msgs):
+        assert isinstance(msgs, list), "structured_llm.invoke expects a list of messages"
         self.calls += 1
         item = self.sequence.pop(0)
         if isinstance(item, Exception):
