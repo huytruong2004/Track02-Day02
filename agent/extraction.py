@@ -47,5 +47,12 @@ def extract_with_retry(structured_llm, *, user_text: str, assistant_text: str) -
 
 
 def make_structured_llm(llm):
-    """Wrap a ChatOpenAI (or any chat model) in structured-output mode."""
-    return llm.with_structured_output(Extraction)
+    """Wrap a ChatOpenAI (or any chat model) in structured-output mode.
+
+    Uses `method="function_calling"` instead of the default JSON-schema strict
+    mode. Strict mode requires every property to be in `required`, which
+    conflicts with our optional fields (`profile_updates`, `new_facts`,
+    `episode`). Function-calling allows optional fields and still returns
+    validated Pydantic objects.
+    """
+    return llm.with_structured_output(Extraction, method="function_calling")
