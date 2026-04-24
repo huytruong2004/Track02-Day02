@@ -1,0 +1,15 @@
+.env
+docs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Local data stores
+chroma_db/
+data/episodes_*.jsonl
+data/deletion_audit.log
