@@ -33,3 +33,21 @@ def test_delete_user_wipes_keys(redis_client):
     assert deleted >= 2
     assert redis_client.exists("user:test_del:profile") == 0
     assert redis_client.exists("user:test_del:facts") == 0
+
+
+from agent.memory.episodic import EpisodicMemory
+
+
+def test_conflict_creates_audit_entry(redis_client, tmp_path):
+    episodic = EpisodicMemory(
+        episodic_dir=str(tmp_path), chroma_path=str(tmp_path / "chroma")
+    )
+    long_term = LongTermProfile(redis_url=None, _client=redis_client, episodic=episodic)
+    long_term.save({"profile_updates": {"allergy": "sữa bò"}}, user_id="test_conflict")
+    long_term.save({"profile_updates": {"allergy": "đậu nành"}}, user_id="test_conflict")
+    out = long_term.retrieve("anything", user_id="test_conflict")
+    assert out["profile"]["allergy"] == "đậu nành"
+    hits = episodic.retrieve("allergy update", user_id="test_conflict", k=5)
+    audits = [h for h in hits if h.get("type") == "profile_update"]
+    assert any(a["old"] == "sữa bò" and a["new"] == "đậu nành" for a in audits)
+    episodic.delete_user("test_conflict")
