@@ -72,6 +72,32 @@ def test_save_node_writes_to_long_term_when_complete():
     assert backends["long_term"].saved == [{"profile_updates": {"name": "Linh"}, "new_facts": []}]
 
 
+def test_save_node_completes_when_user_signals_thanks():
+    """User saying 'cảm ơn' triggers save even if assistant ends with '?'."""
+    backends = {"long_term": FakeMem({}), "episodic": FakeMem([]), "semantic": FakeMem([])}
+    state = new_state(user_id="u")
+    state["messages"] = [HumanMessage(content="Cảm ơn nhé"),
+                         AIMessage(content="Bạn còn cần gì khác không?")]
+    state["last_extraction"] = {"profile_updates": {"name": "Linh"}}
+    state["turn_count"] = 1
+    save_node(state, backends=backends)
+    assert backends["long_term"].saved == [
+        {"profile_updates": {"name": "Linh"}, "new_facts": []}
+    ]
+
+
+def test_save_node_skips_when_assistant_asks_and_user_silent():
+    """Assistant ends with '?' and user gives no done-signal → defer until pity flush."""
+    backends = {"long_term": FakeMem({}), "episodic": FakeMem([]), "semantic": FakeMem([])}
+    state = new_state(user_id="u")
+    state["messages"] = [HumanMessage(content="Còn gì nữa không"),
+                         AIMessage(content="Bạn dùng Python hay Go?")]
+    state["last_extraction"] = {"profile_updates": {"name": "Linh"}}
+    state["turn_count"] = 1
+    save_node(state, backends=backends)
+    assert backends["long_term"].saved == []
+
+
 def test_save_node_skips_when_use_memory_false():
     backends = {"long_term": FakeMem({}), "episodic": FakeMem([]), "semantic": FakeMem([])}
     state = new_state(user_id="u", use_memory=False)

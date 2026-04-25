@@ -82,13 +82,27 @@ def extract_node(state: MemoryState, *, structured_llm) -> dict:
     return {"last_extraction": payload}
 
 
+_USER_DONE_SIGNALS = (
+    "cảm ơn", "thanks", "thank you",
+    "hiểu rồi", "xong", "được rồi",
+    "ok", "okay",
+)
+
+
+def _user_signaled_done(text: str) -> bool:
+    t = text.lower()
+    return any(sig in t for sig in _USER_DONE_SIGNALS)
+
+
 def _is_turn_complete(state: MemoryState) -> bool:
     a = _last_assistant(state["messages"])
     if not a:
         return False
-    if a.rstrip().endswith("?"):
-        return state["turn_count"] % 3 == 0
-    return True
+    if _user_signaled_done(_last_user(state["messages"])):
+        return True
+    if not a.rstrip().endswith("?"):
+        return True
+    return state["turn_count"] % 3 == 0
 
 
 def save_node(state: MemoryState, *, backends: dict) -> dict:
