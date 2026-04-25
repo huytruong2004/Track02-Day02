@@ -20,6 +20,23 @@ def test_judge_pair_returns_scores_and_pass():
     assert res.passed is True
 
 
+def test_judge_pair_extracts_json_from_prose_preamble():
+    """Judge survives models that emit step-by-step prose before the JSON."""
+    fake_llm = MagicMock()
+    fake_llm.invoke = MagicMock(return_value=AIMessage(
+        content=(
+            'STEP 1: yes — reply mentions stored name.\n'
+            'STEP 2: scoring...\n\n'
+            '{"relevance_no_memory": 1, "relevance_with_memory": 5, '
+            '"pass": true, "reason": "named recall"}'
+        )
+    ))
+    res = judge_pair(scenario={"name": "x", "expected": {}},
+                     no_mem_reply="a", with_mem_reply="b", llm=fake_llm)
+    assert res.passed is True
+    assert res.relevance_with_memory == 5
+
+
 def test_judge_pair_handles_bad_json():
     fake_llm = MagicMock()
     fake_llm.invoke = MagicMock(return_value=AIMessage(content="not json"))

@@ -3,6 +3,41 @@ import json
 from dataclasses import dataclass
 from langchain_core.messages import HumanMessage
 
+
+def _extract_json_object(text: str) -> str:
+    """Pull the outermost JSON object out of a free-form LLM response.
+
+    The judge prompt asks for strict JSON only, but models sometimes prepend
+    a step-by-step preamble. We locate the first '{' and find its matching
+    closing brace via a depth counter, ignoring braces inside strings.
+    """
+    s = text.strip().strip("`").lstrip("json").strip()
+    start = s.find("{")
+    if start == -1:
+        return s
+    depth = 0
+    in_str = False
+    esc = False
+    for i in range(start, len(s)):
+        ch = s[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return s[start:i + 1]
+    return s[start:]
+
 PROMPT = """Compare two assistant replies for the same scenario.
 
 STEP 1 — Memory-use check (binary). Does the WITH-MEMORY reply reference
@@ -47,8 +82,7 @@ def judge_pair(*, scenario: dict, no_mem_reply: str, with_mem_reply: str, llm) -
     try:
         raw = llm.invoke([msg])
         content = raw.content if hasattr(raw, "content") else str(raw)
-        content = content.strip().strip("`").lstrip("json").strip()
-        data = json.loads(content)
+        data = json.loads(_extract_json_object(content))
         return JudgeResult(
             relevance_no_memory=int(data.get("relevance_no_memory", 0)),
             relevance_with_memory=int(data.get("relevance_with_memory", 0)),
