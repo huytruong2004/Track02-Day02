@@ -21,10 +21,12 @@ class ShortTermMemory:
         self,
         window: int = 8,
         summary_token_threshold: int = 12_000,
+        summary_message_threshold: int = 20,
         summarizer: Callable[[str, list[BaseMessage]], str] | None = None,
     ):
         self.window = window
         self.summary_token_threshold = summary_token_threshold
+        self.summary_message_threshold = summary_message_threshold
         self.summarizer = summarizer or _default_summarizer
 
     def retrieve(self, query, *, user_id, k=3):
@@ -41,7 +43,9 @@ class ShortTermMemory:
     ) -> tuple[list[BaseMessage], str]:
         msg_token_count = count_tokens([m.content for m in messages])
         keep_count = self.window * 2
-        if msg_token_count <= self.summary_token_threshold:
+        over_tokens = msg_token_count > self.summary_token_threshold
+        over_count = len(messages) > self.summary_message_threshold
+        if not (over_tokens or over_count):
             return messages[-keep_count:], prior_summary
         dropped = messages[:-keep_count] if len(messages) > keep_count else messages
         kept = messages[-keep_count:] if len(messages) > keep_count else []

@@ -13,6 +13,30 @@ def test_window_keeps_last_n():
     assert summary == ""
 
 
+def test_compact_triggers_summary_on_message_count():
+    """Even with low token count, exceeding the message-count threshold should summarize."""
+    called = {}
+
+    def fake_summarize(prior, dropped):
+        called["yes"] = True
+        return "MSG-COUNT-SUMMARY"
+
+    m = ShortTermMemory(
+        window=4,
+        summary_token_threshold=1_000_000,
+        summary_message_threshold=20,
+        summarizer=fake_summarize,
+    )
+    msgs = []
+    for i in range(15):
+        msgs.append(HumanMessage(content=f"u{i}"))
+        msgs.append(AIMessage(content=f"a{i}"))
+    kept, summary = m.compact(msgs, prior_summary="prior")
+    assert called.get("yes") is True
+    assert summary == "MSG-COUNT-SUMMARY"
+    assert len(kept) <= 4 * 2
+
+
 def test_compact_triggers_summary_when_over_threshold():
     called = {}
 
