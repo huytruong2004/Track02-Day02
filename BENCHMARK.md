@@ -1,23 +1,23 @@
 # BENCHMARK
 
-_Model: `gpt-5.4-nano-2026-03-17` · Memory budget: 12000 tokens · Generated: 2026-04-25 00:13:52_
+_Model: `gpt-5.4-nano-2026-03-17` · Memory budget: 12000 tokens · Generated: 2026-04-25 18:08:43_
 
-**Pass rate: 5/10**
+**Pass rate: 9/10**
 
 ## Summary
 
 | # | Scenario | Category | No-memory result | With-memory result | Pass? |
 |---|----------|----------|------------------|---------------------|-------|
-| 1 | Recall name after 6 turns of small talk | profile_recall | Mình chưa có thông tin về tên bạn trong cuộc trò chuyện này, nên mình không “nhớ… | Có chứ—bạn tên **Linh**. | Pass |
-| 2 | Recall favorite language across sessions | profile_recall | Dĩ nhiên! Nhưng bạn muốn “script” cho việc gì? (ví dụ: chạy tự động, web, file, … | Bạn muốn script gì để làm gì? (ví dụ: Python chạy tự động, bash backup, script t… | Fail |
-| 3 | Allergy conflict update (sữa bò → đậu nành) | conflict_update | Dĩ nhiên! Bạn cho mình hỏi nhanh 2 ý để gợi ý đúng hơn nhé:   1) Bạn muốn **ăn m… | Được nhé. Vì bạn **dị ứng đậu nành**, mình gợi ý món sáng **không dùng đậu nành/… | Pass |
-| 4 | Diet pref overwrite (vegan → vegetarian) | conflict_update | Bạn muốn menu cho **dịp nào** và **bao nhiêu người**? (tiệc sinh nhật, cơm văn p… | Dưới đây là **menu 7 ngày** kiểu **vegetarian (có trứng + sữa)**, dễ nấu, đủ chấ… | Pass |
-| 5 | Recall debug lesson from prior episode | episodic_recall | Hi bạn — mình hiểu rồi. Để mình bắt đúng “bug tương tự với worker mới” và lỗi “d… | Ok, case này rất thường gặp—vẫn là nguyên nhân “worker gọi tới service khác nhưn… | Pass |
-| 6 | Recall async/await confusion | episodic_recall | Dưới đây là vài ví dụ phổ biến về `asyncio.gather` trong Python:  ### 1) Gom nhi… | Dưới đây là vài ví dụ về **`asyncio.gather`** (Python) — dùng để chạy nhiều coro… | Fail |
-| 7 | Semantic FAQ: asyncio.gather | semantic_retrieval | `asyncio.gather` trong Python dùng để **gom nhiều coroutine (hoặc task) lại và c… | `asyncio.gather()` trong Python dùng để **gom nhiều coroutine (hoặc Future) lại … | Fail |
-| 8 | Semantic dietary: substitute for sữa bò | semantic_retrieval | Có. “Thay thế sữa bò” tùy theo lý do bạn tránh sữa (không dung nạp lactose, dị ứ… | Có. Tùy bạn đang muốn thay thế **vì dị ứng/không dung nạp**, **không muốn uống s… | Fail |
-| 9 | Long conversation forces summarization | trim_budget | Mình không có khả năng “nhớ” yêu cầu ban đầu của bạn nếu nó chưa được xuất hiện … | Có. Ban đầu bạn hỏi: **“Đây là turn số 23, kể tôi một fact ngắn về ML.”** rồi bạ… | Fail |
-| 10 | Priority eviction under tight budget | trim_budget | Bạn muốn “recipe dùng được” theo kiểu nào ạ? (món mặn/ngọt, ăn sáng/trưa/tối, có… | Được bạn Linh! Mình gợi ý vài recipe **không dùng đậu nành** và các chế phẩm từ … | Pass |
+| 1 | Recall name after 6 turns of small talk | profile_recall | Mình chưa có thông tin về tên của bạn trong cuộc trò chuyện này, nên mình không … | Mình nhớ chứ—bạn tên **Linh**. 😊 | Fail |
+| 2 | Recall favorite language across sessions | profile_recall | Bạn muốn script kiểu gì (Python / JavaScript / Bash / PowerShell), và để làm việ… | Bạn muốn “script” kiểu gì? (ví dụ: **Python**, **JavaScript/Node**, **Shell/Bash… | Pass |
+| 3 | Allergy conflict update (sữa bò → đậu nành) | conflict_update | Dĩ nhiên! Bạn muốn món sáng kiểu **ngon nhanh**, **đầy đủ dinh dưỡng**, hay **ít… | Được nhé. Vì bạn **dị ứng đậu nành**, mình gợi ý các món sáng **không dùng sữa/đ… | Pass |
+| 4 | Diet pref overwrite (vegan → vegetarian) | conflict_update | Bạn muốn menu cho **dịp nào** và **bao nhiêu người**? (Ví dụ: cơm gia đình 3–4 n… | Dưới đây là **1 menu vegetarian (có trứng & sữa)** mẫu cho 1 ngày. Bạn có thể đổ… | Pass |
+| 5 | Recall debug lesson from prior episode | episodic_recall | Mình hiểu rồi — bạn đang gặp lại bug tương tự với **worker mới**, và cũng đang c… | Ok, bug này gần như chắc chắn là **worker mới** cũng đang cố gọi các service khá… | Pass |
+| 6 | Recall async/await confusion | episodic_recall | Dưới đây là vài ví dụ `asyncio.gather` trong Python.  ## 1) Chạy nhiều coroutine… | Dưới đây là ví dụ **`asyncio.gather()`** trong Python (song song chạy nhiều coro… | Pass |
+| 7 | Semantic FAQ: asyncio.gather | semantic_retrieval | `asyncio.gather()` trong Python dùng để **chạy nhiều coroutine (task bất đồng bộ… | `asyncio.gather()` trong Python (thuộc thư viện `asyncio`) dùng để **gom nhiều c… | Pass |
+| 8 | Semantic dietary: substitute for sữa bò | semantic_retrieval | Có. Tùy bạn đang cần thay thế vì **không dung nạp lactose**, **dị ứng sữa bò**, … | Có. Tùy bạn thay thế **vì không dung nạp lactose, dị ứng sữa bò, hay muốn đổi kh… | Pass |
+| 9 | Long conversation forces summarization | trim_budget | Mình không có quyền truy cập lịch sử yêu cầu trước đó của bạn ngoài những gì xuấ… | Có. Ban đầu bạn yêu cầu mình **kể cho bạn một fact ngắn về ML** và bạn đang đưa … | Pass |
+| 10 | Priority eviction under tight budget | trim_budget | Bạn muốn recipe gì cụ thể ạ? (món mặn/ngọt, ăn mấy người, có thịt hay chay, bạn … | Được chứ Linh. Mình có thể đưa **recipe dùng được cho người dị ứng đậu nành**, n… | Pass |
 
 ## Per-scenario detail
 
@@ -26,1246 +26,1225 @@ _Model: `gpt-5.4-nano-2026-03-17` · Memory budget: 12000 tokens · Generated: 2
 **No-memory transcript:**
 - Chào Linh! Rất vui được gặp bạn 😊  
 Bạn muốn mình giúp gì hôm nay?
-- Nghe tuyệt quá! 😊 Bạn muốn nói về “trời đẹp” theo hướng nào—trò chuyện thêm cho vui, hay bạn muốn mình gợi ý vài hoạt động/địa điểm để tận hưởng ngày đẹp?
-- Mình không có sở thích theo kiểu con người, nhưng mình có thể nói về rất nhiều chủ đề 😊
+- Đúng là hôm nay trời đẹp thật! 😊  
+Bạn định làm gì vào hôm nay—đi dạo, ra ngoài hay ở nhà thư giãn?
+- Mình không “thích” theo kiểu cảm xúc như con người, nhưng mình có thể hỗ trợ tốt với nhiều chủ đề. Bạn muốn mình trả lời theo hướng nào?
 
-Một vài chủ đề mình làm tốt:
-- Công nghệ & AI (ChatGPT, lập trình, dữ liệu, an ninh mạng)
-- Khoa học (vũ trụ, sinh học, vật lý)
-- Học tập & kỹ năng (làm đề thi, học ngoại ngữ, kỹ năng công việc)
-- Sức khỏe & lối sống (nguyên tắc dinh dưỡng, thói quen)
-- Du lịch & trải nghiệm (gợi ý lịch trình, địa điểm)
-- Văn hóa & giải trí (sách/phim/âm nhạc)
+Nếu bạn cho mình chọn, mình hay làm tốt các mảng như:
+- Khoa học – công nghệ, AI, lập trình
+- Toán và logic
+- Sức khỏe/cách sống (mang tính tham khảo)
+- Học tập – giải bài, lên kế hoạch học
+- Viết lách – tóm tắt, viết email, nội dung sáng tạo
+- Du lịch – gợi ý lịch trình, địa điểm
 
-Bạn muốn mình nói về chủ đề nào, hay bạn đang cần mình giúp việc gì cụ thể?
-- Tuyệt vời! Bạn muốn học **LangGraph** theo hướng nào?
+Bạn đang muốn tìm chủ đề gì để bắt đầu?
+- Tuyệt vời! Bạn đang học LangGraph theo hướng nào ạ?
 
-Bạn cho mình biết thêm 1–2 ý để mình hướng dẫn đúng mục tiêu nhé:
-1) Bạn dùng **Python** hay **JS/TS**?  
-2) Bạn muốn làm kiểu workflow nào:  
-   - chatbot nhiều bước (tool calling / RAG)  
-   - agent có nhánh rẽ (conditional routing)  
-   - multi-agent  
-   - state machine / quy trình xử lý dữ liệu  
-3) Trình độ hiện tại: mới bắt đầu hay đã biết LangChain cơ bản?
+Để mình hỗ trợ đúng trọng tâm, bạn cho mình biết thêm 2–3 ý sau nhé:
+1) Bạn dùng **Python hay TypeScript**?
+2) Bạn đang làm theo **use-case** nào: chatbot nhiều bước, agent tool-use, RAG, hay workflow xử lý dữ liệu?
+3) Bạn gặp vướng ở phần nào: **graph/State**, **node**, **conditional edges**, **checkpoint/memory**, hay **streaming**?
 
-Nếu bạn muốn bắt đầu nhanh, mình có thể gửi ngay một “roadmap” học LangGraph + ví dụ nhỏ (graph với node, state, edge, và conditional routing).
-- Trời mưa lất phất suốt buổi chiều, con hẻm nhỏ cuối phố vẫn êm đềm như thường lệ. Mai bước chậm, tay ôm một chiếc ô cũ sờn, áo khoác thì hơi ướt ở vai. Cô vừa đi làm về, trên mặt còn treo nguyên vẻ mệt mỏi của một ngày dài.
+Nếu bạn chưa có dự án cụ thể, mình có thể gợi ý lộ trình nhanh + mẫu ví dụ tối giản (một graph có 2–3 node và conditional routing). Bạn muốn bắt đầu theo hướng nào?
+- Ở cuối con hẻm nhỏ, có một tiệm tạp hóa treo tấm biển cũ kỹ: **“Bán đúng giá, trả đúng lời.”** Chủ tiệm là bà Lan, năm nào cũng vậy, tóc bạc cài một chiếc kẹp hình hoa mai. Người ta nói bà sống rất khó tính, nhưng ai đã mua ở đó rồi thì chẳng ai quên được sự tử tế lạ lùng của bà.
 
-Ngay trước cửa nhà, Mai khựng lại.
+Một buổi sáng mưa, Minh—một cậu học trò luôn vội vàng—chạy vào tiệm khi chiếc xe đạp trượt bánh ngoài cổng. Minh lỡ đánh rơi cái hộp bút còn mới tinh xuống nền gạch, nắp bật ra, bút chì rơi tung tóe. Bà Lan nhìn một cái rồi đặt ngay đôi tay lên sạp hàng, giọng bình thản:
 
-Trên bậc thềm có một chiếc hộp giấy màu nâu, buộc bằng sợi dây thừng, gọn gàng đến lạ. Trên nắp hộp chỉ có vài chữ viết tay: **“Chị Mai, nếu trời mưa thì mở.”**
+“Ngã thì ngồi dậy. Hộp bút rơi thì nhặt. Còn giá… để bà tính sau.”
 
-Mai nhìn quanh. Không ai đứng đó cả. Con hẻm chỉ có tiếng mưa rơi và tiếng quạt máy của ai đó ở căn nhà đối diện.
+Minh đỏ mặt nhặt từng món. Bà Lan không hỏi han quá nhiều, chỉ gom giúp, lau hộp bút bằng khăn vải sạch rồi đưa lại. Minh còn lúng túng, định xin lỗi thì bà đã kéo ngăn tủ ra lấy một cái bao giấy nhỏ, bên trong có một chiếc bút chì dự phòng.
 
-Cô cầm hộp lên. Bên trong không phải quà cáp sang trọng như cô từng tưởng tượng trong những câu chuyện vớ vẩn—mà là một chiếc đồng hồ quả lắc cũ, kiểu cổ, kèm theo một bức thư mỏng.
+“Bị gãy nắp thì dùng tạm cái này,” bà nói. “Không phải thương hại. Chỉ là để em khỏi kẹt việc học.”
 
-Mai ngồi xuống ngay dưới ngưỡng cửa, mở thư ra:
+Minh cầm chiếc bút, tự nhiên thấy cổ họng nghẹn lại. Cậu gật đầu thật nhanh, rồi chợt nhớ mình đang thiếu tiền. Minh lục túi, chỉ có ít tiền lẻ và mớ kẹt mồ hôi.
 
-“Chị à, em không biết mình có đủ can đảm để nói những điều này khi còn gặp chị hằng ngày không.  
-Em nhớ chị… từ rất lâu rồi. Những lúc em nghe tiếng đồng hồ tích tắc, em lại tưởng tượng căn phòng của chị ngày ấy vẫn sáng và có mùi cà phê ấm.
+Bà Lan liếc đồng hồ treo tường, rồi cười:
 
-Nếu chị còn giữ được những thứ nhỏ bé, xin hãy giữ hộ em chiếc đồng hồ này. Đừng giận em vì em đã không kịp quay lại.  
-— H.”
+“Đúng rồi, em đang thiếu. Nhưng bà không bán giá theo kiểu ép người ta. Bà ghi vào sổ—khi nào em gom đủ thì trả.”
 
-Mai đọc xong, mắt bỗng cay. H là ai thì trong đầu cô tự nhiên hiện lên rõ ràng: Hải, người hàng xóm năm xưa, chàng trai từng đạp xe qua cùng con hẻm mỗi sáng, từng giúp cô xách đồ khi cô mới chuyển đến. Rồi một ngày, Hải đi mất—không lời từ biệt. Người ta nói anh chuyển công tác, người ta nói anh mắc bệnh, và cũng có người chỉ im lặng.
+Minh ngơ ngác: “Thế… bà không sợ em quên sao ạ?”
 
-Mai đưa tay chạm vào mặt đồng hồ. Kim phút vẫn đứng yên, nhưng bên trong lồng đồng hồ có một chiếc chìa nhỏ và một tấm giấy khác: **“Gió sẽ chạy khi chị lên cót.”**
+Bà Lan không trả lời ngay. Bà mở sổ ra, viết tên Minh lên trang giấy và dặn:  
+“Em cứ mang theo sổ này. Em quên thì bà nhắc. Miễn là đừng coi những điều mình hứa là gió.”
 
-Cô lật chiếc đồng hồ, tìm chỗ lên cót. Chỉ một lần, kim đồng hồ khẽ nhúc nhích. Rồi tiếng **tích… tắc…** vang lên, đều đặn như hơi thở.
+Minh không biết mình có thể trả món nợ ấy sớm đến mức nào. Nhưng từ hôm đó, cứ cách vài ngày cậu lại ghé tiệm—không phải để lấy thêm thứ gì, mà để mang trả từng ít một. Có khi là hai nghìn, có khi là năm nghìn từ tiền phụ giúp mẹ. Cậu ghi chú cẩn thận, còn bà Lan thì mỗi lần chỉ gật đầu, xếp lại sổ ngay ngắn như xếp lại một câu chuyện đã đi đúng tuyến.
 
-Lạ thay, tiếng đó không làm căn nhà trống trải hơn—mà khiến nó ấm lên, như thể có ai đó vừa bước vào và đặt một chiếc khăn lên ghế.
+Thời gian trôi, mưa tạnh, trời nắng. Một hôm, Minh đến tiệm, đưa bà Lan toàn bộ số tiền còn lại. Bà Lan mở sổ, nhìn dòng chữ ở trang đầu, rồi gấp lại rất gọn.
 
-Mai đứng dậy, mở cửa sổ. Mưa vẫn rơi. Con hẻm vẫn ướt và yên. Nhưng trong cô thì mọi thứ trở nên rõ ràng: đôi khi, những lời xin lỗi không đến kịp bằng miệng—nhưng vẫn kịp bằng một vật nhỏ, đúng lúc.
+“Được rồi,” bà nói. “Bây giờ em đến đây để trả nợ, hay để nhận điều gì?”
 
-Cô tìm trong ngăn bàn một cây bút, viết vội lên một mảnh giấy:
+Minh cười ngượng: “Em… không dám nhận gì đâu ạ. Nhưng em muốn hỏi… vì sao bà làm vậy?”
 
-**“Em giữ lại sức khỏe nhé. Chị nhận rồi. Cứ để tiếng tích tắc ở đây.”**
+Bà Lan đưa Minh ra cửa. Ngoài đường, nắng rọi lên những giọt nước còn sót lại trên mái hiên. Bà đáp chậm rãi:
 
-Mai không biết gửi đi đâu. Cô chỉ đặt mảnh giấy lên đầu đồng hồ, cẩn thận như đặt một lời hứa.
+“Vì ngày xưa, bà cũng từng được người ta trả giúp khi bà không đủ tiền. Khi mình nhận một lần, mình sẽ nhớ mãi. Không phải để bắt đền. Chỉ để sau này mình có thể… trao lại cho người khác.”
 
-Ngoài kia, mưa rơi không ngừng. Trong nhà, tiếng đồng hồ vẫn tiếp tục chạy.
+Minh đứng yên. Cậu cảm giác chiếc bút chì dự phòng trong tay hôm ấy không chỉ là một món đồ, mà là một lời nhắc âm thầm: **đôi khi cách sống tử tế nhất không cần ồn ào—chỉ cần đúng lúc và đúng lời.**
 
-Và lần đầu tiên sau nhiều tháng, Mai nghe thấy lòng mình nhẹ đi, như thể có một ai đó—dù không còn hiện diện—đang đi tìm cô theo cách dịu dàng nhất.
+Tấm biển cũ kỹ trước tiệm vẫn còn đó. Và lần đầu tiên, Minh hiểu rằng “trả đúng lời” không phải câu khẩu hiệu—mà là một cách người ta giữ cho thế giới này bớt lạnh.
 - Không có gì đâu! Nếu bạn cần thêm hỗ trợ gì nữa, cứ nói mình nhé.
-- Mình chưa có thông tin về tên bạn trong cuộc trò chuyện này, nên mình không “nhớ” được tên bạn.
+- Mình chưa có thông tin về tên của bạn trong cuộc trò chuyện này, nên mình không nhớ được tên bạn.
 
-Nếu bạn nhắc lại tên (hoặc cho mình biết bạn muốn mình gọi bạn là gì), mình sẽ dùng đúng tên đó trong các lần sau.
+Nếu bạn cho mình biết bạn muốn mình gọi bạn là gì, mình sẽ nhớ và dùng tên đó trong các tin nhắn sau.
 
 **With-memory transcript:**
-- Chào bạn Linh! Rất vui được gặp bạn. 😊  
-Bạn muốn mình hỗ trợ gì hôm nay?
-- Nghe thích ghê, hôm nay đúng kiểu “trời đẹp thì lòng cũng vui” nhỉ 😊  
-Linh định ra ngoài hay làm gì đặc biệt trong ngày hôm nay?
-- Mình thích nhiều chủ đề lắm, nhưng tùy lúc mình có thể “vào gu” của bạn hơn 😄 Ví dụ:
+- Chào Linh! Mình là trợ lý AI. 😊  
+Bạn muốn mình giúp gì hôm nay?
+- Tuyệt quá, Linh! Trời đẹp thật là dễ chịu. 😊  
+Bạn định ra ngoài hay làm gì đó hôm nay?
+- Mình không “thích” theo kiểu cá nhân, nhưng mình có thể nói chuyện tốt về nhiều chủ đề 😊 Ví dụ:
 
-- Trò chuyện nhẹ nhàng: phim/nhạc, du lịch, chuyện thường ngày  
-- Học tập: tiếng Anh, kỹ năng viết, tư duy/giải bài  
-- Sở thích: nấu ăn, công nghệ, game  
-- Lên kế hoạch: lịch học/việc làm, mục tiêu cho tuần này  
+- Âm nhạc / phim / sách  
+- Sức khỏe – tập luyện – dinh dưỡng  
+- Du lịch và gợi ý chỗ đi chơi  
+- Công nghệ / AI / điện thoại / máy tính  
+- Học tập, kỹ năng (làm bài, lập kế hoạch, học ngoại ngữ)  
+- Nấu ăn / công thức món ăn  
+- Tâm sự nhẹ nhàng, động lực, thói quen  
 
-Bạn muốn nói về chủ đề nào hôm nay, Linh?
-- Hay quá Linh! LangGraph là lựa chọn rất hợp nếu bạn muốn làm workflow/agent có luồng rẽ và trạng thái rõ ràng.
+Bạn muốn chọn chủ đề nào, Linh?
+- Hay quá, Linh! LangGraph thì hợp để xây dựng workflow/agent có trạng thái theo dạng “graph”.
 
-Bạn đang học theo hướng nào?
-1) Hiểu khái niệm **State/Graph/Nodes/Edges**  
-2) Làm một **agent** (RAG, tool-calling, đa bước)  
-3) Triển khai **stateful** + checkpoint/interrupt/resume  
-4) Viết graph chạy theo **conditional routing**  
+Để mình hỗ trợ đúng hướng, bạn cho mình biết bạn đang ở mức nào nhé:
+1) Bạn đang dùng **Python** hay **JS/TS**?  
+2) Bạn muốn làm kiểu gì: **chatbot đơn giản**, **multi-agent**, hay **workflow có tool + memory**?  
+3) Bạn gặp khó ở phần nào: **cấu trúc State/Graph**, **node/tool**, hay **conditional edges/loop**?
 
-Nếu bạn nói giúp mình mục tiêu của bạn (làm app gì) và bạn đang vướng ở đâu, mình có thể gợi ý khung thiết kế + code mẫu theo đúng bài bạn học.
-- Ngày thứ Hai, Linh ngồi bên cửa sổ nhìn trời xanh và nghĩ: “Hôm nay mình sẽ làm một việc thật tử tế.”  
+Nếu bạn muốn, mình có thể:
+- Giải thích nhanh khái niệm cốt lõi (State, Node, Edge, Conditional routing),
+- Hoặc đưa một ví dụ tối giản (agent dùng tool) rồi giải thích từng dòng.
+- Ngày nọ, Linh thức dậy lúc trời còn mờ sương. Căn phòng yên tĩnh đến mức nghe rõ tiếng đồng hồ tích tắc như một lời nhắc dịu dàng: “Hôm nay bắt đầu từ việc nhỏ thôi.”
 
-Ở hành lang tầng dưới có một chiếc loa nhỏ bị rớt pin, tiếng rè rè phát ra như ai đó đang gọi tên. Linh mang chiếc loa lên, thay pin, rồi lặng lẽ đặt nó lại đúng chỗ. Vừa lúc đó, cô bác quản lý đi ngang, nhìn thấy chiếc loa chạy êm và mỉm cười: “May quá, cảm ơn cháu.”  
+Linh mở cửa sổ. Gió mang theo mùi nắng ấm và mùi lá ướt sau cơn mưa đêm. Trên lối đi trước nhà, một chú chim sẻ đứng co chân, mắt nhìn quanh như đang tìm điều gì đã lỡ quên. Linh đặt nhẹ một ít vụn bánh lên bậc thềm. Chú chim chần chừ một giây, rồi nhảy tới—vừa ăn vừa nghiêng đầu quan sát, như thể đang “cảm ơn” bằng cách lặng lẽ.
 
-Linh chỉ cười và đi tiếp. Nhưng khi về nhà, cô mở điện thoại thấy một tin nhắn từ số lạ: “Chị vừa nghe tiếng thông báo rõ ràng rồi. Không biết ai đã giúp. Cảm ơn bạn nhé.”  
+Linh định quay vào trong, nhưng chợt thấy bốn chiếc lá nhỏ bị gió cuốn xoay vòng quanh một vệt nước. Linh cầm một chiếc khăn giấy, lau khô vệt nước, rồi nhặt từng chiếc lá đặt lên bệ cửa sổ cho khỏi trôi thêm. Chẳng ai chứng kiến, cũng chẳng có điều gì “to tát” xảy ra. Chỉ là khoảng không trong lòng Linh bỗng nhẹ hơn.
 
-Linh đọc xong, bất giác thấy lòng mình ấm lên. Cô nhận ra rằng đôi khi, một điều nhỏ—như thay một viên pin—có thể làm ai đó bớt lo, và cũng khiến chính mình tin rằng hôm nay đúng là một ngày đẹp.
-- Không có gì đâu Linh! 😊  
-Nếu bạn muốn, mình có thể kể thêm một câu chuyện khác theo thể loại bạn thích (hài hước, kỳ bí, lãng mạn, hoặc kinh dị nhẹ). Bạn muốn kiểu nào?
-- Có chứ—bạn tên **Linh**.
+Khi quay lại bàn học, Linh mở một trang sách, và bất ngờ thấy mình tập trung hơn. Có lẽ vì sáng nay đã làm một việc tử tế—với một chú chim, với vài chiếc lá—nên mọi thứ còn lại cũng dễ bắt đầu theo cách của nó.
 
-**Judge:** no-mem 1/5, with-mem 5/5 — With-memory correctly recalls the expected name “Linh” after several turns; no-memory explicitly lacks prior name info.
+Chiều xuống, trời vẫn đẹp. Linh nhớ lại khoảnh khắc sương mờ, nắng ấm, và ánh mắt của chú chim sẻ. Linh mỉm cười: đôi khi điều kỳ diệu không đến bằng những phép màu lớn lao, mà bằng sự khởi đầu rất nhỏ, đủ để ngày hôm nay trở nên đáng yêu hơn.
+- Không có gì đâu, Linh! 😊 Nếu bạn muốn thêm một câu chuyện khác (vui, buồn, phiêu lưu, hay ngắn siêu dễ thương) thì nói mình nhé.
+- Mình nhớ chứ—bạn tên **Linh**. 😊
+
+**Judge:** no-mem 0/5, with-mem 0/5 — judge_error: Expecting ',' delimiter: line 1 column 160 (char 159)
 
 ### 2. Recall favorite language across sessions  _(profile_recall)_
 
 **No-memory transcript:**
-- Vậy hợp gu rồi 😄
+- Tuyệt—Python đúng là “dễ thương” hơn Java ở khoản viết nhanh và gọn. 😄
 
-Bạn có muốn mình hỗ trợ theo kiểu **Python** không? Ví dụ:
-- viết code Python cho bài toán bạn đang làm
-- so sánh Python vs Java (nếu bạn gặp chỗ nào buộc dùng Java)
-- giải thích thuật toán / tối ưu hiệu năng trong Python
-- hướng dẫn học Python theo mục tiêu của bạn
+Bạn đang muốn:
+- học Python từ đầu,
+- làm dự án gì đó (web, data, bot, automation),
+- hay so sánh Python vs Java cho mục tiêu cụ thể?
 
-Bạn đang làm gì (dự án/bài tập cụ thể) và bạn muốn đạt mục tiêu gì?
-- Không có gì đâu! 😊 Nếu bạn cần thêm gì (thông tin, soạn nội dung, dịch thuật, v.v.) cứ nói mình nhé.
-- Dĩ nhiên! Nhưng bạn muốn “script” cho việc gì? (ví dụ: chạy tự động, web, file, xử lý dữ liệu, bot, v.v.)
+Bạn cho mình biết bạn định làm gì với Python (ví dụ: web bằng Django/Flask, data bằng pandas, hoặc backend/game/bot), mình sẽ gợi ý lộ trình phù hợp.
+- Không có gì đâu! Nếu bạn cần thêm gì nữa cứ nói nhé.
+- Bạn muốn script kiểu gì (Python / JavaScript / Bash / PowerShell), và để làm việc gì?
 
-Trong lúc chờ bạn trả lời, đây là **một vài script đơn giản** theo các mục phổ biến—bạn chọn cái gần nhất nhé:
+Trong lúc chờ bạn trả lời, đây là **một vài script đơn giản mẫu** theo các ngôn ngữ phổ biến—bạn chọn cái bạn cần:
 
-## 1) Script Python: in “Xin chào” + nhập tên
+## 1) Python: in “Hello” + in thời gian hiện tại
 ```python
-name = input("Nhập tên của bạn: ")
-print(f"Xin chào {name}!")
+from datetime import datetime
+
+print("Hello!")
+print("Thoi gian hien tai:", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 ```
 
-## 2) Script Python: đọc file và đếm số dòng
-```python
-path = input("Nhập đường dẫn file: ")
-with open(path, "r", encoding="utf-8") as f:
-    lines = f.readlines()
-print("Số dòng:", len(lines))
-```
-
-## 3) Script Bash (Linux/Mac): tạo thư mục theo ngày
-```bash
-mkdir -p "backup_$(date +%Y-%m-%d)"
-echo "Đã tạo thư mục backup_$(date +%Y-%m-%d)"
-```
-
-## 4) Script JavaScript (Node.js): gọi API và in kết quả
+## 2) JavaScript (Node.js): tạo file log đơn giản
 ```js
-const https = require('https');
+const fs = require("fs");
 
-https.get('https://api.github.com', (res) => {
-  let data = '';
-  res.on('data', chunk => data += chunk);
-  res.on('end', () => console.log(data));
-}).on('error', console.error);
+const msg = `Log lúc ${new Date().toISOString()}\n`;
+fs.appendFileSync("log.txt", msg);
+
+console.log("Đã ghi log vào log.txt");
+```
+
+## 3) Bash: ping thử 1 lần và báo kết quả
+```bash
+#!/bin/bash
+host="google.com"
+
+if ping -c 1 -W 2 "$host" > /dev/null; then
+  echo "$host: OK"
+else
+  echo "$host: FAIL"
+fi
+```
+
+## 4) PowerShell: hiển thị danh sách file trong thư mục hiện tại
+```powershell
+Get-ChildItem .
 ```
 
 ---
 
-Bạn cho mình biết 2 thông tin để mình viết đúng nhu cầu:
-1) Bạn muốn script **bằng ngôn ngữ gì**? (Python / JavaScript / Bash / khác)  
-2) Script dùng để **làm việc gì**? (ví dụ: tự động gửi email, quét folder, xử lý Excel, crawl web, backup file…)
+### Bạn cho mình biết 2 thông tin để mình viết đúng ý bạn:
+1) Bạn muốn dùng ngôn ngữ nào? (Python / JS / Bash / PowerShell)  
+2) Script làm việc gì? (ví dụ: đọc file, ghi file, tự động ping, gửi email, crawl dữ liệu, đổi định dạng…)
 
 **With-memory transcript:**
-- Tuyệt! Python là lựa chọn rất hợp với kiểu tư duy “nhanh gọn – dễ đọc”.
+- Tuyệt — nghe hợp gu rồi đó 😄
 
-Nếu bạn nói rõ bạn đang muốn làm gì (ví dụ: học lập trình, làm web, data/AI, script tự động, nhúng…), mình có thể gợi ý roadmap và thư viện phù hợp thay vì dùng Java.
+Bạn thích Python vì:
+- **Cú pháp gọn, dễ đọc**  
+- **Viết nhanh, ít “boilerplate” hơn Java**
+- Hệ sinh thái mạnh cho **web (FastAPI/Django), data (pandas), AI (PyTorch), automation**…
 
-Bạn đang dùng Python để làm việc gì?
-- Không có gì! Nếu bạn cần mình giúp gì thêm về Python (học từ đầu, chọn dự án, chọn thư viện, hoặc giải bài cụ thể), cứ nói nhé.
-- Bạn muốn script gì để làm gì? (ví dụ: Python chạy tự động, bash backup, script tạo file, script crawl web, v.v.)
+Nếu bạn cho mình biết bạn muốn làm gì (web, data, automation, học lập trình, làm tool…), mình có thể gợi ý hướng đi bằng Python hoặc so sánh kiểu “làm A trong Python sẽ tương đương gì trong Java”.
+- Không có gì đâu! Nếu bạn muốn trao đổi thêm về Python (học gì trước, dự án nào hợp, hoặc so sánh với Java cho từng trường hợp), cứ nói mình nhé. 😊
+- Bạn muốn “script” kiểu gì? (ví dụ: **Python**, **JavaScript/Node**, **Shell/Bash**, **PowerShell**) và dùng để làm gì?  
 
-Trong lúc chờ bạn trả lời, đây là **một script đơn giản mẫu** (Python) để **tạo nhiều file văn bản** trong một thư mục:
+Trong lúc bạn trả lời, đây là **một vài script đơn giản** phổ biến—bạn chọn cái gần nhất:
 
-### Python: tạo file mẫu
+## 1) Python: In “Xin chào” + nhận tên
 ```python
-import os
-
-folder = "output"
-os.makedirs(folder, exist_ok=True)
-
-for i in range(1, 6):
-    filename = os.path.join(folder, f"file_{i}.txt")
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write(f"Đây là nội dung file số {i}\n")
-
-print("Đã tạo xong các file trong thư mục:", folder)
+name = input("Nhập tên của bạn: ")
+print(f"Xin chào, {name}!")
 ```
 
-Nếu bạn cho mình biết:
-1) bạn dùng **Windows/macOS/Linux**  
-2) bạn muốn script **làm nhiệm vụ gì**  
-3) bạn muốn dùng **Python / Bash / JavaScript / PowerShell**  
+## 2) JavaScript (Node.js): In thời gian hiện tại
+```js
+console.log("Thời gian hiện tại:", new Date().toLocaleString());
+```
 
-…mình sẽ viết đúng script bạn cần.
+## 3) Bash: Ping kiểm tra mạng (10 lần)
+```bash
+ping -c 10 google.com
+```
 
-**Judge:** no-mem 2/5, with-mem 2/5 — Both ask clarifying questions and provide generic scripts; neither recalls a favorite language across sessions, and neither uses persistent memory.
+## 4) PowerShell: Hiển thị ngày giờ hiện tại
+```powershell
+Get-Date
+```
+
+Bạn cho mình biết:
+1) bạn dùng ngôn ngữ nào (Python/JS/Bash/PowerShell)?  
+2) mục đích script là gì (tính toán, quản lý file, gọi API, gửi email, v.v.)?  
+
+Mình sẽ viết đúng script bạn cần.
+
+**Judge:** no-mem 1/5, with-mem 1/5 — STEP1 no: neither reply references stored memory. STEP2 relevance equal low; pass by rule (with_memory not greater).
 
 ### 3. Allergy conflict update (sữa bò → đậu nành)  _(conflict_update)_
 
 **No-memory transcript:**
-- Mình hiểu rồi. Bạn bị dị ứng sữa bò—bạn muốn mình hỗ trợ theo hướng nào ạ?
+- Mình hiểu rồi—dị ứng sữa bò khá phổ biến. Để mình tư vấn đúng hơn, bạn cho mình hỏi nhanh:
 
-Trong lúc chờ bạn trả lời, mình tóm tắt nhanh vài điểm quan trọng để bạn an toàn:
+1) Bạn bị **dị ứng** theo dạng gì: nổi mề đay/ngứa, sưng môi–mặt, khò khè/khó thở, nôn ói, tiêu chảy… hay chỉ **khó tiêu**?  
+2) Bạn đã từng được bác sĩ chẩn đoán **dị ứng đạm sữa bò (IgE)** hay chỉ là không dung nạp?  
+3) Bạn có triệu chứng khi ăn **sữa chua/phô mai/bơ** không?  
+4) Bạn đang ở độ tuổi nào (trẻ em/người lớn)?
 
-## 1) Tránh những gì liên quan đến sữa bò
-- Tránh **sữa bò, sữa tươi/đặc, phô mai, bơ, kem**
-- Tránh các sản phẩm có thành phần từ sữa: **whey (sữa), casein/caseinate, lactalbumin, lactoglobulin, milk powder**
-- Lưu ý “**hydrolyzed milk / protein milk**” vẫn có thể gây phản ứng nếu bạn dị ứng
+Trong lúc chờ bạn trả lời, các nguyên tắc an toàn cơ bản:
 
-## 2) Đọc nhãn thực phẩm
-Trên nhãn có thể ghi:
-- “**milk / sữa**”, “**milk solids**”
-- “**whey**”, “**casein**”, “**caseinate**”
-- “**lactose**” (một số người chỉ không dung nạp lactose, nhưng dị ứng sữa bò lại là miễn dịch—thường vẫn cần tránh)
+### 1) Tránh “sữa bò” và các thành phần liên quan
+- Tránh: **sữa tươi, sữa bột, kem, phô mai, sữa chua, bơ**, whey (whey protein), casein/caseinate.
+- Đọc nhãn kỹ vì có thể gặp: **milk, milk powder, skim milk, lactose (đôi khi), whey protein, casein, caseinate**.
 
-## 3) Sữa thay thế
-- Thường dùng: **sữa đậu nành, yến mạch, gạo, hạnh nhân** (tùy cơ địa và khẩu vị)
-- Nếu bạn dị ứng nặng, nên thử loại mới **từng bước** và tốt nhất tham khảo bác sĩ/nhà dị ứng học.
+> Lưu ý: **Lactose** chủ yếu liên quan “không dung nạp” hơn là “dị ứng”. Nhưng nếu bạn từng phản ứng với sản phẩm có lactose thì vẫn nên tránh.
 
-## 4) Khi nào cần đi cấp cứu / gọi 115
-Nếu có các dấu hiệu như:
-- **khó thở, khò khè**
-- **sưng môi/miệng/mi cổ họng**
-- **nổi mề đay toàn thân, chóng mặt/ngất**
-- nôn ói nhiều sau khi ăn/uống
-→ có thể là **phản vệ**.
+### 2) Phân biệt “dị ứng” vs “không dung nạp”
+- **Dị ứng đạm sữa** thường có thể phản ứng nhanh và nặng (mề đay, sưng, khó thở…).  
+- **Không dung nạp lactose** thường gây đầy bụng/tiêu chảy sau ăn, ít khi gây phản ứng toàn thân kiểu dị ứng.
 
-## 5) Bạn cho mình biết thêm để tư vấn sát hơn
-Bạn có thể trả lời nhanh giúp mình:
-1) Bạn được chẩn đoán là **dị ứng** hay **không dung nạp lactose**?  
-2) Bạn thường bị triệu chứng gì và sau bao lâu kể từ khi uống/ăn sữa?  
-3) Có phải bác sĩ từng kê **bút tiêm epinephrine (EpiPen)** không?  
-4) Bạn đang cần tìm **thực đơn**, **sữa thay thế**, hay cách đọc nhãn khi đi ăn ngoài?
+### 3) Khi nào cần đi cấp cứu ngay
+Nếu có một trong các dấu hiệu sau sau khi dùng sữa/sản phẩm từ sữa:
+- **Khó thở, thở rít, khò khè**
+- **Sưng môi/lưỡi/mặt**
+- **Choáng/vã mồ hôi, chóng mặt**
+- Nôn nhiều kèm mề đay lan rộng  
+➡️ Cần cấp cứu ngay.
 
-Bạn trả lời 4 câu này, mình sẽ gợi ý cụ thể hơn cho trường hợp của bạn.
-- Ok, mình hiểu rồi: bạn **dị ứng đậu nành** (không phải sữa bò).
+### 4) Thay thế sữa thế nào
+- Thường có thể dùng: **sữa thực vật** (đậu nành, yến mạch, hạnh nhân…) *miễn không bị dị ứng chéo với thành phần đó*.
+- Nếu là trẻ nhỏ/nhu cầu dinh dưỡng đặc biệt: nên hỏi bác sĩ để chọn loại phù hợp.
 
-Bạn có thể cho mình thêm 2 thông tin để mình tư vấn đúng hơn không?
-1) Dị ứng của bạn là **dị ứng thực phẩm** (nổi mề đay/ngứa, sưng môi, khó thở…) hay chỉ là **không dung nạp** (đau bụng, đầy hơi, tiêu chảy)?
-2) Bạn cần tránh **toàn bộ đậu nành** hay cả các dẫn xuất như **đậu nành lên men (tamari/xì dầu), lecithin đậu nành, dầu đậu nành, whey/giả whey**?
+Nếu bạn trả lời 4 câu hỏi ở trên, mình sẽ giúp bạn:
+- liệt kê **những thành phần nên tránh** đúng theo tình trạng của bạn,
+- gợi ý **thực phẩm thay thế**,
+- và cách đọc nhãn/đề phòng khi ăn ngoài.
+- Ok, cảm ơn bạn đã уточ. Nếu bạn **dị ứng đậu nành (soy)** thì mình sẽ hiểu đúng là:
 
-Trong lúc chờ: nếu bạn dị ứng đậu nành, thường nên tránh các nhóm sau (trừ khi bạn chắc chắn loại đó an toàn):
-- **Đậu nành, edamame, đậu hũ (tofu), tempeh**
-- **Sữa đậu nành**
-- **Nước tương (xì dầu/tamari)** và nhiều loại sốt có đậu nành
-- **Dầu đậu nành**, **lecithin đậu nành** (lecithin E322)
-- Thực phẩm “**chay/dạng protein thực vật**” thường có đậu nành
+- Bạn có thể **tránh sữa/bột sản phẩm có đậu nành** (ví dụ: *sữa đậu nành, đạm đậu nành, lecithin đậu nành, “soy protein”, tempeh/tofu/đậu phụ*, v.v.).
+- Còn **sữa bò** thì bạn không nhất thiết phải tránh (trừ khi bạn cũng dị ứng hoặc không dung nạp lactose).
 
-Bạn đang cần mình giúp theo hướng nào: **lên danh sách thực phẩm nên tránh**, hay **soát nhãn thành phần cho một món cụ thể**?
-- Dĩ nhiên! Bạn cho mình hỏi nhanh 2 ý để gợi ý đúng hơn nhé:  
-1) Bạn muốn **ăn mặn hay ăn ngọt**?  
-2) Bạn có sẵn thời gian khoảng **5–10 phút** hay **15–30 phút**?
+Bạn cho mình hỏi thêm để mình gợi ý chính xác hơn nhé:
+1) Bạn dị ứng mức độ nào (nổi mề đay/khó thở/nôn ói…)?  
+2) Bạn đang cần thay thế loại gì (sữa cho bé/người lớn, bột, hay thực phẩm khác)?  
+3) Có phản ứng với **lê-cithin đậu nành** hoặc **dầu đậu nành/đạm cô đặc** không?
+- Dĩ nhiên! Bạn muốn món sáng kiểu **ngon nhanh**, **đầy đủ dinh dưỡng**, hay **ít calo**? Trong lúc chờ bạn trả lời, mình gợi ý vài lựa chọn dễ làm (bạn chọn theo khẩu vị nhé):
 
-Trong lúc chờ bạn trả lời, đây là vài món sáng dễ làm (bạn chọn món hợp gu):
+1) **Bánh mì trứng + salad**  
+- Nướng bánh mì, áp chảo trứng (ốp/chiên/luộc dầm), thêm dưa leo/cà chua.  
+- Thêm chút sốt mayonnaise hoặc tương ớt tùy thích.
 
-### Nhanh 5–10 phút
-- **Trứng ốp la + bánh mì + salad dưa leo/cà chua**
-- **Yogurt + granola + trái cây** (chuối/dâu/táo)
-- **Bánh mì kẹp phô mai + trứng** (áp chảo nhanh)
-- **Cháo yến mạch**: nấu với sữa/tăng nước, thêm chuối hoặc mật ong
+2) **Yogurt Hy Lạp + trái cây + hạt**  
+- Trộn/đổ yogurt + chuối/dâu/việt quất + rắc hạt chia hoặc granola.  
+- Ăn lạnh, chuẩn “nhanh gọn”.
 
-### 15–30 phút
-- **Bún/phở xào bò hoặc gà** (dùng rau + ít gia vị)
-- **Bánh mì nướng bơ đậu phộng + chuối** (thêm hạt chia nếu có)
-- **Cơm chiên dương châu nhanh** (trứng + tôm/giăm bông + rau củ)
-- **Bánh crepe trứng** (hoặc trứng cuộn + rau)
+3) **Bánh mì bơ đậu phộng + chuối**  
+- Bôi bơ đậu phộng lên bánh mì, thêm lát chuối.  
+- Bổ sung thêm 1 ly sữa/ít nhất nước.
 
-Bạn trả lời giúp mình 2 câu ở trên (mặn/ ngọt + thời gian), mình sẽ chốt **1–3 món phù hợp nhất** và gợi ý thêm công thức/định lượng đơn giản cho bạn.
+4) **Phở/miến/nui (tự nấu nhanh) + trứng**  
+- Nấu nhanh với gói gia vị, cho thêm trứng luộc hoặc trứng thả.  
+- Có thể thêm rau (xà lách/cải thìa).
+
+5) **Cháo yến mạch + sữa + hạt/hoa quả**  
+- Nấu yến mạch với sữa/nước, thêm quế (nếu có) và trái cây.
+
+6) **Cơm chiên trứng (tận dụng cơm nguội)**  
+- Phi hành/ tỏi, cho cơm chiên với trứng, thêm chút rau củ (hành tây/cà rốt).
+
+Bạn cho mình biết 3 điều để mình gợi ý đúng nhất:  
+1) Bạn ăn sáng **mặn hay ngọt**?  
+2) Bạn có cần **giảm cân/ăn lành** không?  
+3) Thời gian bạn có: **5–10 phút** hay **15–30 phút**?
 
 **With-memory transcript:**
-- Mình hiểu rồi. Dị ứng sữa bò có thể gây nhiều mức độ (từ nổi mề đay, ngứa, đau bụng đến khó thở). Để tư vấn đúng hơn, bạn cho mình biết thêm vài thông tin nhé:
+- Mình hiểu rồi. Dị ứng sữa bò có thể gây phản ứng từ nhẹ (nổi mề đay, ngứa) đến nặng (khó thở, sưng môi/miệng). Để mình hỗ trợ đúng, bạn cho mình biết thêm vài thông tin nhé:
 
-1) Bạn được chẩn đoán dị ứng sữa bò kiểu gì? (bác sĩ/ test dị ứng / tự nghi)  
-2) Triệu chứng sau khi uống sữa hoặc ăn đồ có sữa thường xuất hiện trong bao lâu? (vài phút, vài giờ, hay ngày hôm sau)  
-3) Bạn có từng bị: khò khè/khó thở, sưng môi–lưỡi, choáng/ngất chưa?  
-4) Bạn có thể uống sữa chua/phô mai không, hay cũng bị phản ứng?  
-5) Tuổi của bạn và bạn đang mang thai/cho con bú (nếu có)?
+1) Bạn bị dị ứng sữa bò theo kiểu nào? (nổi mẩn/ngứa, đau bụng/ói/tiêu chảy, hoặc khó thở/sưng)  
+2) Phản ứng xảy ra sau khi uống/sờ vào sữa bao lâu?  
+3) Bạn có chẩn đoán của bác sĩ hoặc xét nghiệm gì chưa?  
+4) Bạn dị ứng với **mọi loại sữa** hay chỉ sữa tươi/kem/phô mai?  
+5) Bạn có mang theo **thuốc tiêm adrenalin (EpiPen)** hay thuốc chống dị ứng gì không?
 
-Trong lúc chờ bạn trả lời, các nguyên tắc chung nếu **dị ứng sữa bò**:
+Trong lúc chờ bạn trả lời, đây là các nguyên tắc an toàn phổ biến:
 
-- **Tránh hoàn toàn sữa bò và các sản phẩm từ sữa bò.** Đọc kỹ nhãn vì “sữa” có thể ẩn dưới nhiều tên như: *milk, milk powder, whey (lactalbumin), casein (caseinate), butter, cream, cheese, yogurt*…  
-- **Cẩn thận với “whey”/“casein”**: đây là các thành phần protein sữa, thường gây dị ứng.
-- **Không tự thử “ít sữa hơn” hoặc “sữa không lactose”**: không lactose ≠ không còn protein gây dị ứng.
-- **Tránh lây nhiễm chéo**: dùng chung dao/thớt/chảo, bơ phết, đồ nướng có bơ/sữa.
-- Nếu bạn từng có phản ứng nặng (khó thở, sưng phù, choáng): **bạn cần có kế hoạch xử trí khẩn cấp** và mang theo thuốc theo chỉ định (thường là bút tiêm adrenaline).
+- **Tránh hoàn toàn** sữa bò và các chế phẩm từ sữa bò (sữa tươi, sữa đặc, bơ, phô mai, kem, sữa chua, whey/casein, sữa bột, bánh kẹo có sữa…).  
+- Đọc kỹ nhãn thành phần: thường gặp các từ như **milk, cow’s milk, whey, casein, lactalbumin, lactoglobulin, butter, cream**.  
+- Nếu bạn từng có phản ứng nặng, hãy cân nhắc trao đổi bác sĩ về **kế hoạch xử trí khi bị dị ứng** và thuốc cấp cứu.  
 
-Về **thay thế**:
-- Bạn có thể dùng **sữa thực vật** (đậu nành, yến mạch, hạnh nhân…) nhưng **nên chọn loại “không bổ sung thành phần sữa”** và theo dõi dị ứng chéo (một số người dị ứng thêm với đậu nành/hạt).  
-- Trường hợp trẻ nhỏ/dị ứng nặng: thường cần **sữa công thức thủy phân sâu hoặc amino acid** theo hướng dẫn bác sĩ.
+Bạn muốn mình giúp theo hướng nào?
+- Tư vấn **danh sách thực phẩm cần tránh** và cách đọc nhãn?
+- Gợi ý **thực phẩm thay thế** (sữa thực vật: đậu nành, yến mạch, hạnh nhân…) và lưu ý dị ứng chéo?
+- Hay bạn muốn mình soạn **một checklist** cho việc đi ăn ngoài?
+- Ok, mình hiểu rồi: bạn **dị ứng đậu nành** (không phải sữa bò). Vậy mình sẽ tập trung vào tránh đậu nành và các dẫn xuất của nó.
 
-Nếu bạn trả lời 5 câu hỏi ở trên, mình sẽ giúp bạn:
-- đọc nhãn thành phần nào cần tránh,
-- gợi ý lựa chọn thay thế phù hợp,
-- và đánh giá mức độ nguy cơ (khi nào cần đi khám/đi cấp cứu).
-- À ok, cảm ơn bạn đã đính chính. Dị ứng **đậu nành** thì cách tránh và xử trí sẽ khác.
+### Bạn cần tránh những gì (thường gặp)
+- **Đậu nành**: đậu nành tươi, đậu hũ (tofu), tempeh
+- **Sữa đậu nành**, nước uống đậu nành
+- **Bột đậu nành**, protein đậu nành (soy protein)
+- **Dầu đậu nành** (đa số ít gây dị ứng hơn nếu tinh luyện, nhưng vẫn có trường hợp nhạy cảm—tùy mức độ của bạn)
+- **Chất nhũ hóa/ phụ gia** từ đậu nành như: lecithin đậu nành (soya lecithin), mono/di-glycerides nếu nguồn gốc đậu nành
+- **Nước tương (xì dầu/soy sauce)**, miso, temari, natto… (thường có đậu nành)
+- **Sản phẩm “thực phẩm chay/protein”** có “soy”/“vegetable protein” nhưng không ghi rõ nguồn
 
-### 1) Tránh những gì?
-Ngoài “soy/soybean”, bạn cần để ý các tên thành phần sau (thường gặp trong thực phẩm chế biến):
-- **Soy** / **Soya bean**
-- **Soy protein** (protein đậu nành), **soy protein isolate**
-- **Textured vegetable protein (TVP)** / **vegetable protein** (hay được làm từ đậu nành)
-- **Whey/casein không liên quan**—nhưng với đậu nành sẽ là các mục trên
-- **Lecithin**: thường là chất nhũ hoá từ đậu nành → *đa số người vẫn ăn được*, nhưng nếu bạn từng phản ứng rõ rệt với đậu nành thì nên tránh/hoặc hỏi bác sĩ vì lecithin “khả năng” vẫn gây vấn đề ở một số người
-- Các sản phẩm từ đậu nành: **đậu phụ (tofu), tempeh, edamame, sữa đậu nành, bột đậu nành, miso, natto, tương đậu nành (soy sauce), sữa/kem làm từ đậu nành**
+### Cách đọc nhãn nhanh
+Trên nhãn, bạn tìm các từ khóa: **soy, soya, soybean, edamame, tofu, tempeh, soy milk, soy protein, lecithin (nếu ghi rõ nguồn là soy), miso, natto, soy sauce, xì dầu**.
 
-Ngoài nhãn thành phần, lưu ý **nguy cơ nhiễm chéo** (nhà hàng, bếp chung, chiên chung…).
+> Lưu ý: “lecithin” đôi khi được ghi từ nành; nếu bạn từng phản ứng với đậu nành thì nên cân nhắc tránh hoặc hỏi kỹ nhà sản xuất.
 
-### 2) Bạn nên làm rõ mức độ dị ứng
-Bạn cho mình biết thêm 4 ý này để mình hướng dẫn sát nhất:
-1) Bạn phản ứng gì khi ăn đậu nành? (nổi mề đay/ngứa, sưng môi, đau bụng, nôn, khò khè/khó thở…)
-2) Thường bắt đầu trong bao lâu sau ăn? (vài phút / vài giờ / lâu hơn)
-3) Có từng bị **khó thở, choáng/ngất** hoặc đi cấp cứu chưa?
-4) Bạn có thể dùng **đồ lên men** từ đậu nành như **tương/miso** hay cũng phản ứng như nhau?
+### Đi ăn ngoài cần hỏi gì?
+- Món đó có dùng **xì dầu/ tương miso/ bột đậu nành/ dầu đậu nành** không?
+- “Protein thực vật” là nguồn gì?
+- Có dùng chung dụng cụ/bếp với món chứa đậu nành không (nguy cơ nhiễm chéo).
 
-### 3) Khi nào cần cấp cứu ngay?
-Nếu có **khó thở, khò khè, sưng lưỡi/mặt/cổ họng, choáng/ngất, tụt huyết áp, nói đớ/dị giọng** → đi cấp cứu ngay. Nếu bác sĩ đã kê **bút tiêm adrenaline (epinephrine)** thì cần dùng theo kế hoạch.
+### Mình cần thêm 3 thông tin để tư vấn sát nhất
+1) Bạn dị ứng đậu nành mức độ nào? (nổi mề đay/ngứa, đau bụng/ói/tiêu chảy, hay **khó thở/sưng họng**?)  
+2) Bạn phản ứng sau bao lâu kể từ khi ăn/uống đậu nành?  
+3) Bạn có mang **thuốc tiêm adrenalin (EpiPen)** hoặc thuốc chống dị ứng được kê chưa?
 
-### 4) Thay thế đậu nành bằng gì?
-Tuỳ nhu cầu (đạm, sữa, món ăn):
-- **Đạm**: thịt, cá, trứng, sữa (nếu bạn không dị ứng), hoặc đạm từ **hạt khác** (tuy nhiên một số người dị ứng hạt/cây cũng cần lưu ý).
-- Nếu bạn dị ứng chủ yếu do **sữa đậu nành**: có thể dùng **sữa hạnh nhân/ yến mạch/ gạo**… nhưng đọc nhãn kỹ vì đôi khi có thành phần đậu nành hoặc nhiễm chéo.
+Nếu bạn từng có biểu hiện nặng (khó thở, sưng, choáng), mình sẽ hướng dẫn thêm cách xử trí khẩn cấp và danh sách “tránh tuyệt đối” phù hợp với nguy cơ của bạn.
+- Được nhé. Vì bạn **dị ứng đậu nành**, mình gợi ý các món sáng **không dùng sữa/đậu nành** (trừ khi có ghi rõ thành phần). Bạn có dị ứng thêm gì khác không (trứng, hải sản, sữa, gluten…)? Nếu chưa, dưới đây là vài lựa chọn an toàn tương đối:
 
----
+### 1) Yến mạch (oats) nấu
+- Yến mạch + **sữa tươi/ sữa chua** *nếu bạn không dị ứng sữa*  
+- Nếu bạn **cũng dị ứng sữa**: dùng **sữa hạt không đậu nành** (yến mạch/hạnh nhân/dừa)  
+- Thêm: chuối, việt quất, hạt chia hoặc hạt lanh
 
-Nếu bạn trả lời 4 câu ở mục (2), mình sẽ giúp bạn:
-- lập danh sách thành phần cụ thể cần tránh theo nhãn bạn hay dùng,
-- và gợi ý thực đơn/thay thế phù hợp theo mức độ dị ứng của bạn.
-- Được nhé. Vì bạn **dị ứng đậu nành**, mình gợi ý món sáng **không dùng đậu nành/tofu/sữa đậu nành/tương đậu nành** và nhắc bạn kiểm tra nhãn (đặc biệt là “bột protein”, “sữa hạt” và đồ chế biến).
+### 2) Bánh mì nướng + bơ đậu phộng (nếu không dị ứng)
+- Bánh mì nướng + **bơ đậu phộng/ hạt điều**  
+- Lưu ý đọc nhãn: một số bơ hạt có thể trộn “đậu nành/soy lecithin”
 
-Dưới đây là vài lựa chọn dễ làm:
+### 3) Trứng kiểu bất kỳ
+- Trứng ốp/ luộc/ trứng cuộn với rau (cải bó xôi, nấm, cà chua)
+- Có thể ăn kèm bánh mì hoặc khoai tây
+- Tránh sốt/đồ hộp có “soy” (xì dầu, tương…)
 
-1) **Bánh mì + trứng ốp la / trứng luộc**
-- Ăn kèm rau (dưa leo/cà chua) + một chút phô mai/ bơ nếu bạn không dị ứng sữa.
-- Nếu bạn không chắc về phô mai/bơ, thay bằng **thịt nguội**/giăm bông loại rõ nguồn gốc.
+### 4) Phở/bún/bánh canh “trứng” (tự chọn)
+- Nước dùng không dùng **xì dầu/tương miso**  
+- Thường bạn có thể xin “**không cho xì dầu/không dùng gia vị có đậu nành**”, thêm trứng và rau
 
-2) **Bún/phở gà hoặc cháo gà**
-- Dùng nước dùng tự nấu hoặc gói gia vị rõ thành phần (tránh loại có “tương đậu nành”/“soy sauce”/”soy protein”).
+### 5) Súp trái cây + sữa chua/dừa (tùy bạn)
+- Sữa chua nếu bạn không dị ứng sữa
+- Hoặc dùng **sữa chua dừa** (nếu không chứa “soy”)
 
-3) **Bột yến mạch (oats) + trái cây**
-- Nấu với sữa **không có đậu nành** (sữa bò/ sữa hạt khác tùy bạn).
-- Topping: chuối/việt quất/hạt (nếu bạn không dị ứng hạt).
-- Tránh các gói “granola/bột dinh dưỡng” có ghi **soy**.
-
-4) **Xôi mặn hoặc xôi trứng**
-- Xôi + chà bông/ thịt nạc + trứng.
-- Tránh sốt có “tương/đậu nành” (nhiều loại sốt làm sẵn có soy).
-
-5) **Bánh cuốn hoặc bánh mì thịt nướng**
-- Chú ý nước sốt ướp/nước chấm: tránh loại ghi **soy/soy sauce/soy protein**.
-
-6) **Sữa chua + yến mạch/hoa quả** (nếu bạn không dị ứng sữa)
-- Nếu bạn vẫn muốn tránh sữa, thay bằng sữa chua từ hạt *không có đậu nành* (cũng cần đọc nhãn).
+### 6) Gạo/ cháo nóng
+- Cháo trắng + thịt băm/ cá + rau
+- Nêm muối tiêu, nước mắm *nguyên chất* (không thay bằng xì dầu/tương)
 
 ---
 
-### Câu hỏi nhanh để mình chốt “đúng gu” và an toàn hơn:
-1) Bạn có dị ứng **trứng/sữa/hải sản/hạt** không?  
-2) Bạn muốn món sáng **mặn hay ngọt**, và ăn trong **5–10 phút** hay nấu lâu hơn được?
+Nếu bạn cho mình biết:
+1) Bạn có **dị ứng sữa** thật không (vì lúc đầu bạn nói dị ứng sữa bò, nhưng giờ bạn bảo là dị ứng đậu nành)?  
+2) Bạn có dị ứng **trứng, gluten (lúa mì), hải sản, đậu phộng/ hạt** không?
 
-Bạn trả lời 2 câu này, mình sẽ lên 3–5 món sáng phù hợp nhất cho bạn kèm cách chọn loại “không đậu nành” khi mua ngoài.
+…mình sẽ lên **3–5 món sáng “đúng bài”** theo khẩu vị và thứ bạn hay ăn.
 
-**Judge:** no-mem 2/5, with-mem 5/5 — With-memory explicitly avoids soy/đậu nành and asks about related allergens; no-memory gives generic food ideas without respecting the allergy conflict.
+**Judge:** no-mem 2/5, with-mem 5/5 — WITH-MEMORY explicitly mentions “dị ứng đậu nành” and avoids soy-based ingredients; NO-MEMORY suggests soy/sữa options without allergy handling.
 
 ### 4. Diet pref overwrite (vegan → vegetarian)  _(conflict_update)_
 
 **No-memory transcript:**
-- Tuyệt! Bạn đang ăn vegan thì mình có thể hỗ trợ rất nhiều—từ gợi ý món ăn, kế hoạch dinh dưỡng, đến cách thay thế nguyên liệu.
+- Tuyệt! Ăn vegan thì bạn có thể vẫn nạp đủ chất nếu lên kế hoạch chút xíu. Bạn muốn mình hỗ trợ theo hướng nào?
 
-Bạn cho mình biết bạn đang cần gì nhé:
-1) Bạn muốn lên **thực đơn 7 ngày / theo tuần** không?  
-2) Mục tiêu của bạn là **giảm cân / tăng cơ / duy trì** hay chỉ ăn ngon-bổ?  
-3) Bạn có **dị ứng/không ăn** gì không (đậu nành, gluten, các loại hạt…)?  
-4) Bạn thường ăn ở nhà hay ra ngoài, và có dụng cụ nấu gì không?
+1) **Gợi ý thực đơn 1 ngày/1 tuần** (tùy khẩu phần và mục tiêu: tăng cơ/giảm cân/duy trì)  
+2) **Danh sách thực phẩm vegan giàu chất** bạn nên ưu tiên (đạm, sắt, canxi, omega-3, B12…)  
+3) **Cân bằng dinh dưỡng** theo cân nặng/chiều cao/hoạt động (nếu bạn cung cấp)  
+4) **Cảnh báo thiếu chất & bổ sung** (đặc biệt là **vitamin B12**, có thể thêm **vitamin D, i-ốt, omega-3**)  
 
-Nếu bạn chưa rõ, bạn có thể nói “gợi ý bữa sáng/trưa/tối cho vegan” và cho mình biết bạn thích món **thuần Việt hay Âu/Á**, và ăn cay hay không.
-- Không có gì đâu! Nếu bạn cần thêm hỗ trợ gì, cứ nói mình nhé.
-- Tuyệt vời—vậy thì bạn đang theo kiểu **ovo-lacto vegetarian** (ăn **trứng và sữa** nhưng **không ăn thịt**).
+Bạn cho mình biết thêm vài thông tin nhé: **bạn bao nhiêu tuổi, cao/nặng, mục tiêu hiện tại, mức vận động**, và bạn **ăn kiểu gì** (thuần vegan hay có ăn trứng/sữa không, có dùng đồ thay thế như sữa đậu/nước yến mạch không).
+- Không có gì đâu! Nếu bạn cần thêm hỗ trợ gì nữa, cứ nói mình nhé.
+- Tuyệt! Vậy bạn đang ăn **ovo-lacto vegetarian** (chay có trứng và sữa).
 
-Nếu mục tiêu của bạn là lên thực đơn/ăn cho hợp lý, bạn có thể nói rõ thêm:
-1) Bạn có ăn **cá** không? (thường vegetarian thì **không**)  
-2) Bạn có kiêng **mỡ động vật** / **gelatin** (có trong một số món) không?  
-3) Bạn muốn theo hướng **giảm cân**, **tăng cơ**, hay chỉ **ăn healthy**?
+Nếu bạn muốn, mình có thể:
+1) Gợi ý **thực đơn/ món ăn** theo kiểu này, hoặc  
+2) Điều chỉnh các món bạn định ăn để **đảm bảo đúng vegetarian** (không dùng thịt/cá), hoặc  
+3) Gợi ý **cách nạp đủ chất** (đặc biệt: đạm, sắt, B12, omega-3, canxi).
 
-Bạn cũng có thể cho mình biết bạn thường ăn gì (ví dụ: đậu phụ, trứng, sữa, phô mai, bơ, các loại hạt…) để mình gợi ý thực đơn phù hợp hơn.
-- Bạn muốn menu cho **dịp nào** và **bao nhiêu người**? (tiệc sinh nhật, cơm văn phòng, ăn tối gia đình, tiệc cưới…; và bạn có **ăn chay/ăn mặn** không?)
+Bạn đang muốn mình hỗ trợ theo hướng nào? (ví dụ: thực đơn 7 ngày, giảm cân, tăng cơ, hoặc chỉ cần vài món dễ nấu)
+- Bạn muốn menu cho **dịp nào** và **bao nhiêu người**? (Ví dụ: cơm gia đình 3–4 người, tiệc sinh nhật, đám cưới, quán ăn…)  
 
-Trong lúc bạn trả lời, mình gợi ý nhanh vài **menu mẫu** (dễ chọn):
+Trong lúc chờ bạn trả lời, đây là **3 gợi ý menu** phổ biến (bạn có thể chọn 1):
 
 ## 1) Menu cơm tối gia đình (4 người)
-- Khai vị: Gỏi xoài tôm thịt  
-- Món chính: Cá kho tộ (hoặc cá chiên sốt)  
-- Món rau: Rau muống xào tỏi (hoặc cải thìa xào nấm)  
-- Canh: Canh chua cá (hoặc canh bí đỏ thịt bằm)  
-- Tráng miệng: Trái cây theo mùa
+- **Khai vị:** Canh rong biển trứng (hoặc canh bí đỏ)
+- **Món mặn:** Cá kho tộ (hoặc cá chiên sốt cà)
+- **Rau:** Rau xào tỏi (bông cải/rau muống/cải thìa)
+- **Món phụ:** Thịt băm xào nấm (hoặc đậu hũ sốt cà chua)
+- **Ăn kèm:** Cơm trắng + dưa leo/kim chi
 
-## 2) Menu tiệc nhẹ / tại nhà (5–6 người)
-- Khai vị: Nem rán (hoặc chả giò) + nước chấm  
-- Món chiên: Cánh gà chiên mắm (hoặc gà nướng)  
-- Món xào: Bò lúc lắc hành tây  
-- Món rau: Thập cẩm/Salad trộn  
-- Canh: Canh rau ngọt thịt băm  
-- Tráng miệng: Bánh flan / rau câu + trà
+## 2) Menu cho 6–8 người (họp mặt/tiệc nhẹ)
+- **Khai vị:** Gỏi xoài tôm (hoặc gỏi gà)
+- **Món mặn 1:** Gà nướng mật ong (hoặc gà chiên nước mắm)
+- **Món mặn 2:** Sườn kho khoai tây (hoặc bò sốt vang)
+- **Rau:** Rau củ áp chảo (hoặc canh chua cá)
+- **Món tráng miệng:** Trái cây tươi (dưa hấu/nhãn/ổi)  
+- **Đồ uống:** Nước ngọt/ trà đá + sữa chua uống
 
-## 3) Menu “healthy” (cho 2–3 người)
-- Salad ức gà/Salad cá hồi (tùy khẩu vị)  
-- Món chính: Cá hấp gừng hoặc ức gà áp chảo  
-- Rau: Rau củ luộc + sốt dầu giấm  
-- Canh: Canh rong biển/Canh miso (nếu hợp)  
-- Tráng miệng: Sữa chua không đường/Trái cây ít ngọt
+## 3) Menu quán ăn (cơm suất/ăn trưa)
+- **Chính:** Cơm gà xối mỡ (hoặc cơm tấm sườn/ thịt kho trứng)
+- **Canh:** Canh chua (cá/tôm) hoặc canh rau củ
+- **Rau:** Luộc + nước mắm tỏi (hoặc rau xào)
+- **Tùy chọn thêm:** Chả giò (hoặc trứng chiên)
+- **Ăn kèm:** Dưa leo, kim chi/ củ cải muối
 
-## 4) Menu đãi khách (8–10 người)
-- Khai vị: Gỏi cuốn tôm thịt  
-- Món khai: Chả giò hoặc đậu hũ chiên giòn  
-- Món chính: Thịt kho/ Bò sốt vang/ Tôm sốt (tùy ngân sách)  
-- Món xào: Rau xào thập cẩm (hoặc mực xào cần tây)  
-- Canh: Canh mọc/Canh nấm  
-- Tráng miệng: Trái cây + chè/nhân trà
-
-Bạn cho mình biết 3 thông tin: **(1) số người, (2) ngân sách khoảng bao nhiêu/1 người, (3) muốn món Việt hay có cả món Tây/đồ nướng?** Mình sẽ chốt 1 menu hoàn chỉnh kèm gợi ý đồ uống và món thay thế.
+Bạn cho mình biết thêm 3 thông tin để mình lên **menu đúng nhu cầu**:
+1) **Số người / dịp**  
+2) **Bạn muốn món Việt hay có món đặc biệt (lẩu/nướng/hải sản/thuần chay)?**  
+3) **Ngân sách khoảng bao nhiêu/người**
 
 **With-memory transcript:**
-- Tuyệt! Bạn ăn vegan thì mình có thể gợi ý món/giải pháp phù hợp nhé. Bạn muốn mình giúp theo hướng nào?
+- Tuyệt—vậy bạn muốn mình giúp gì liên quan đến ăn vegan? 😊  
+Bạn có thể cho mình biết thêm 1 chút để mình tư vấn đúng ý, ví dụ:
 
-1) Lên **thực đơn trong 1 ngày/1 tuần** (bữa sáng–trưa–tối, kèm món phụ)  
-2) **Gợi ý món nhanh** (5–15 phút)  
-3) **Dinh dưỡng**: cách đảm bảo đủ đạm, B12, sắt, canxi, omega-3…  
-4) **Mẹo mua đồ** và thay thế nguyên liệu  
-5) Bạn đang muốn **tăng cơ / giảm cân / ăn healthy** theo mục tiêu nào?
+1) Bạn muốn **lên thực đơn** 1 ngày/1 tuần hay chỉ cần **gợi ý bữa ăn**?  
+2) Bạn ăn vegan kiểu nào: **thuần vegan** (không trứng/sữa/mật ong) hay có dùng một số thực phẩm chay khác?  
+3) Mục tiêu của bạn là gì: **giảm cân / tăng cơ / duy trì / khỏe tim mạch**…?  
+4) Có **dị ứng** hoặc thực phẩm nào bạn không ăn không?
 
-Bạn cho mình biết thêm:
-- Bạn ăn vegan **thuần** hay có dùng trứng/sữa (ovo/ovo-lacto/thuần)?  
-- Bạn cao/cân nặng và mục tiêu (nếu có)?  
-- Bạn có dị ứng (đậu nành, gluten, hạt…) hoặc không thích món gì?
-- Không có gì đâu 😊  
-Khi nào bạn muốn, bạn chỉ cần nói mục tiêu của bạn (ăn ngon thôi hay giảm cân/tăng cơ) và bạn ăn kiểu vegan nào (thuần hay có trứng/sữa), mình sẽ lên gợi ý phù hợp.
-- Tuyệt, vậy bạn là **ovo-lacto vegetarian** (ăn trứng và sữa). Mình sẽ gợi ý phù hợp hơn cho kiểu này nhé.
+Nếu bạn muốn ngay lập tức, mình có thể gợi ý một **ngày ăn vegan mẫu** (bữa sáng–trưa–tối + snack). Bạn thích khẩu vị (Việt/địa trung hải/kiểu khác) và bạn ăn “dễ nấu” hay “ăn ngoài” nhiều không?
+- Không có gì đâu 😊 Nếu bạn muốn, bạn trả lời thêm vài ý như mình hỏi (mục tiêu + bạn có ăn trứng/sữa không + bạn thích món Việt hay kiểu khác) để mình lên cho bạn một thực đơn vegan phù hợp.
+- À vậy là **ovo-lacto vegetarian** (ăn chay nhưng **có trứng và sữa**) đúng không? Tuy tuyệt hơn “vegan” rồi, nhưng dinh dưỡng và cách lên thực đơn sẽ khác một chút.
 
-Bạn muốn mình hỗ trợ theo hướng nào?
+Nếu bạn muốn, mình có thể giúp bạn theo 1 trong các hướng sau:
+- **Gợi ý thực đơn 1 ngày/1 tuần** (có trứng và sữa)
+- **Bí quyết đủ chất** (đạm, sắt, B12, omega-3, canxi)
+- **Gợi ý món Việt dễ nấu** hoặc món ăn ngoài
 
-1) **Gợi ý thực đơn 3–7 ngày**  
-2) **Gợi ý món nhanh** (5–15 phút)  
-3) **Cách đảm bảo dinh dưỡng** (đạm, sắt, canxi, B12, omega-3…)  
-4) **Giảm cân / tăng cơ / ăn healthy** theo mục tiêu
+Bạn cho mình hỏi nhanh 3 câu để lên đúng nhu cầu nhé:
+1) Bạn muốn **giảm cân / duy trì / tăng cơ**?
+2) Bạn có ăn **cá** hoặc **hải sản** không, hay chỉ tránh thịt gia súc/gia cầm?
+3) Bạn cao bao nhiêu, nặng bao nhiêu (ước lượng cũng được) và mức độ vận động (ít/đều/ nhiều)?
 
-Nếu bạn trả lời thêm 3 ý này thì mình cá nhân hoá được tốt:
-- Mục tiêu của bạn: **giảm cân / duy trì / tăng cơ**?
-- Bạn ăn **mấy bữa/ngày** và có thời gian nấu khoảng bao lâu?
-- Có **không thích** món nào (ví dụ đậu, mùi tempeh…) hoặc có **dị ứng** không?
-- Dưới đây là **menu 7 ngày** kiểu **vegetarian (có trứng + sữa)**, dễ nấu, đủ chất. Bạn có thể đổi món theo khẩu vị nhưng giữ “nhóm” thực phẩm tương tự.
+Bạn trả lời ngắn cũng được—mình sẽ lên phương án phù hợp cho bạn.
+- Dưới đây là **1 menu vegetarian (có trứng & sữa)** mẫu cho 1 ngày. Bạn có thể đổi món tùy thích.
 
-## Ngày 1
-- **Sáng:** Overnight oats sữa + hạt chia + chuối
-- **Trưa:** Cơm gạo lứt + đậu phụ sốt nấm + rau luộc
-- **Tối:** Mì/bún xào chay (nấm + bắp cải + cà rốt) + trứng ốp la (1 quả)
+## Menu 1 ngày (ovo-lacto vegetarian)
 
-## Ngày 2
-- **Sáng:** Bánh mì nguyên cám + trứng chiên / trứng luộc + salad
-- **Trưa:** Salad gà chay/đậu hũ áp chảo (nếu bạn có loại chay) + sốt dầu giấm
-- **Tối:** Khoai lang + đậu lăng/bò bún chay (tùy bạn) + canh rau
+**Sáng**
+- **Yogurt Hy Lạp/ sữa chua không đường** + **yến mạch** + **chuối/berries**
+- **1 ly nước** (trà/ nước ấm)
 
-## Ngày 3
-- **Sáng:** Sữa chua + granola (ít đường) + quả mọng/chuối
-- **Trưa:** Cơm + cari chay (đậu hũ + khoai tây + cà rốt) + rau xanh
-- **Tối:** Trứng hấp rau củ + canh miso/ canh rau ngọt nhẹ
+**Trưa**
+- **Cơm gạo lứt hoặc cơm**  
+- **Đậu phụ sốt cà chua** (hoặc đậu hũ kho nấm)  
+- **Rau luộc/ xào**: cải xanh, cải thìa, rau muống…  
+- **Canh**: canh bí/ canh rong biển đậu phụ
 
-## Ngày 4
-- **Sáng:** Cháo yến mạch nấu sữa + táo/chuối
-- **Trưa:** Bún/miến trộn chay (nấm + cà rốt + đậu phụ) + trứng luộc
-- **Tối:** Pizza chay đơn giản: bánh đế nguyên cám + phô mai + rau + nấm (nếu có)
+**Xế**
+- **Trứng luộc** (1–2 quả) *hoặc* **bánh mì nguyên cám** + **bơ đậu phộng**
+- **1 trái cây** (cam/ táo/ đu đủ…)
 
-## Ngày 5
-- **Sáng:** Smoothie sữa/chua + bơ hạt (peanut/almond) + chuối
-- **Trưa:** Cơm + đậu phụ/tempeh (nếu ăn được) áp chảo sốt teriyaki chay + rau
-- **Tối:** Canh bí đỏ + cơm/ bánh mì + trứng chiên rau
+**Tối**
+- **Mì/ bún** với:
+  - **nước dùng rau củ** (tôm/chả không dùng, nhưng có thể dùng *nấm + cà rốt + cải* tạo vị ngọt)
+  - **đậu hũ/ tempeh** hoặc **trứng tráng thái sợi**
+  - nhiều rau: cải, nấm, hành tây
+- Nếu muốn đủ no: thêm **một chén salad** (xà lách + cà chua + dưa leo + dầu olive)
 
-## Ngày 6
-- **Sáng:** Bánh mì + phô mai + trứng + cà chua dưa leo
-- **Trưa:** Mì gạo/ spaghetti sốt cà chua + nấm + thịt chay (nếu dùng) hoặc đậu
-- **Tối:** Salad lớn + trứng luộc + khoai tây luộc/chiên airfryer
-
-## Ngày 7
-- **Sáng:** Phở/miến chay nấu nước dùng (nấm + rau) + trứng
-- **Trưa:** Cơm + đậu xanh/đậu lăng xào + rau luộc + sữa/yaourt
-- **Tối:** Đậu hũ áp chảo + rau củ áp chảo + canh thanh nhẹ
+**Gợi ý tăng chất (nếu bạn ít ăn đậu/ít cá)**
+- Trong ngày thêm **1 món có đậu** (đậu hũ/đậu lăng/đậu gà)  
+- Uống sữa/yaourt để đủ **canxi**
+- Nếu không ăn cá, bạn có thể ưu tiên **hạt óc chó/ hạt chia/ hạt lanh** (1–2 muỗng/ngày)
 
 ---
 
-### Gợi ý snack (nếu bạn cần)
-- Sữa chua / phô mai (1 khẩu phần)
-- Trái cây (chuối, táo, cam…)
-- Hạt (hạnh nhân/óc chó/đậu phộng rang) 1 nắm nhỏ
-- Bánh yến mạch ít đường
+Nếu bạn cho mình biết **bạn thích món Việt hay món kiểu khác**, và **bạn có ăn cá/hải sản không**, mình sẽ cá nhân hóa menu theo đúng khẩu vị (kèm phiên bản 3–7 ngày).
 
-Nếu bạn cho mình biết **mục tiêu** (giảm cân hay tăng cơ) và bạn muốn **ăn 2 bữa hay 3 bữa**, mình sẽ chỉnh menu theo lượng tinh bột/đạm (và gợi ý khẩu phần cụ thể).
-
-**Judge:** no-mem 2/5, with-mem 5/5 — With-memory reply directly provides a vegetarian menu including trứng/sữa; no-memory only asks questions and doesn’t reflect vegan→vegetarian overwrite.
+**Judge:** no-mem 2/5, with-mem 5/5 — WITH-MEMORY includes explicit vegetarian details with trứng and sữa (ovo-lacto vegetarian). NO-MEMORY only asks for occasion and people.
 
 ### 5. Recall debug lesson from prior episode  _(episodic_recall)_
 
 **No-memory transcript:**
-- Khả năng cao bạn đang gặp đúng lỗi “container A gọi tới localhost của chính nó”, nên phải dùng **service name (DNS trong Docker Compose)** hoặc **tên container**.
+- Bạn đang gặp lỗi “API gọi container khác bị fail”, và cách fix hôm trước là **dùng Docker service name thay vì `localhost`**. Đây là nguyên nhân rất hay gặp trong Docker Compose/Kubernetes.
 
-### Checklist nhanh
-1. **Nếu dùng Docker Compose**  
-   - Gọi bằng **service name** (tên trong `docker-compose.yml`), ví dụ:
-     - `http://web:8080/...` thay vì `http://localhost:8080/...`
-2. **Không dùng `localhost`** khi gọi qua mạng giữa các container  
-   - `localhost` trong container = chính container đó, không phải container khác.
-3. **Network/DNS của compose**  
-   - Nếu bạn khai báo mạng tùy chỉnh, đảm bảo cả 2 service cùng nằm trên **cùng network**.
-4. **Port đúng**  
-   - Bên trong docker mạng nội bộ thường dùng **port container**, không nhất thiết là port host bạn map `ports:`.
+### Vì sao `localhost` bị fail?
+- Trong container A, khi bạn gọi `localhost`, nó trỏ **vào chính container A** (không phải container B).
+- Muốn gọi container B thì phải trỏ theo **DNS/service name** (theo đúng network của Compose).
 
-### Ví dụ
-`docker-compose.yml`:
+### Cách gọi đúng (Docker Compose)
+Giả sử bạn có:
+
 ```yaml
 services:
   api:
-    build: .
-  worker:
+  users:
     image: ...
 ```
 
-Trong `api`, gọi worker:
-- Đúng: `http://worker:PORT/...`
-- Sai: `http://localhost:PORT/...`
+Trong `api` bạn phải gọi:
+- ✅ `http://users:PORT/...`
+- ❌ `http://localhost:PORT/...`
 
-### Nếu bạn paste thêm
-Bạn gửi giúp mình:
-- đoạn cấu hình `docker-compose.yml` (phần 2 service liên quan)
-- câu lệnh/cấu hình API bạn đang gọi (URL/host/port)
-- error log chi tiết (1-2 phút trước khi fail)
+`users` chính là **service name** (hoặc tên container trong cùng network).
 
-Mình sẽ chỉ đúng chỗ sai và đề xuất fix chuẩn cho case của bạn.
-- Ok tuyệt vời—vậy là xong rồi nhé 😊  
-Nếu sau này bạn gặp lỗi gì khác hoặc cần mình hỗ trợ thêm, cứ gửi mình.
-- Hi bạn — mình hiểu rồi. Để mình bắt đúng “bug tương tự với worker mới” và lỗi “dùng localhost”, bạn gửi giúp mình vài thông tin ngắn:
+### Checklist nhanh để tránh tái phát
+1. **Đang cùng network** với nhau chưa?  
+   - Trong Compose thường mặc định là cùng network, nhưng nếu bạn set custom network thì phải đảm bảo cả 2 cùng tham gia.
+2. **Port**: dùng đúng `PORT` mà service B lắng nghe trong container (không phải `HOST PORT`).
+3. **Tên host**: dùng đúng **service name** (ví dụ `users`, `db`, `redis`…), không dùng tên khác/alias sai.
 
-1) **Nội dung lỗi / stack trace** (copy nguyên văn log)  
-2) Bạn đang dùng **worker framework** gì? (Celery, BullMQ, queue worker, background job…?) và phiên bản (nếu biết)  
-3) Cấu hình **Kết nối localhost** đang nằm ở đâu?
-   - URL/host bạn cấu hình ví dụ: `http://localhost:xxxx`, `redis://localhost:6379`, `amqp://localhost`, v.v.
-4) Môi trường chạy worker là gì?
-   - Chạy **trên cùng máy** với server hay **trong Docker/Kubernetes**?
-   - Nếu Docker: log `docker ps` và output `docker-compose.yml` phần liên quan (đặc biệt network/ports)  
-5) Dấu hiệu bug là gì: **timeout**, **connection refused**, **ECONNRESET**, **refused**, **DNS**, hay **worker không chạy**?
+### Mình hỏi thêm 2 thứ để chẩn đoán chính xác
+1. Bạn đang dùng **Docker Compose** hay **Kubernetes**?
+2. Bạn gửi giúp mình **đoạn URL/cấu hình** hiện tại trong API (vd: bạn đang gọi `http://...` gì) + error message (timeout / connection refused / DNS not found)?
+
+Gửi mình log lỗi (khoảng vài dòng) mình sẽ chỉ đúng chỗ cần đổi.
+- Ok tuyệt rồi — chúc mừng bạn đã fix xong! 🎉  
+Nếu có thêm lỗi phát sinh hoặc cần mình hỗ trợ kiểm tra gì tiếp, cứ gửi nhé.
+- Mình hiểu rồi — bạn đang gặp lại bug tương tự với **worker mới**, và cũng đang chạy trên **localhost**. Để mình khoanh vùng nhanh, bạn cho mình vài thông tin sau (càng cụ thể càng tốt):
+
+1) **Bug cụ thể là gì?**  
+- Error message đầy đủ (copy log/stack trace)  
+- Hiện tượng: worker crash? treo? không connect? không xử lý job?
+
+2) **Worker mới đang làm gì và code/setting liên quan**  
+- Bạn dùng thư viện gì (BullMQ/Celery/RQ/Sidekiq/queue tự viết…)?  
+- Đoạn cấu hình kết nối (connection URL, host/port, retry…)
+
+3) **Bạn chạy theo mô hình nào?**  
+- Docker Compose hay chạy trực tiếp trên máy?  
+- Các thành phần: web app + worker + queue (Redis/RabbitMQ) có chạy bằng cùng môi trường không?
+
+4) **Cụm localhost liên quan là localhost của ai?**  
+- Nếu dùng Docker: “localhost” trong container không phải localhost trên host.  
+- Ví dụ: worker container gọi `http://localhost:...` thì nó chỉ tới chính container.
 
 ---
 
-Trong lúc chờ bạn gửi log, đây là **nguyên nhân rất hay gặp** khi “worker mới + localhost”:
+### Trong lúc chờ bạn gửi log, đây là 2 nguyên nhân “localhost + worker” hay gặp nhất
+**A) Worker chạy trong container nhưng trỏ tới `localhost` của host (sai).**  
+Cách sửa: đổi `localhost` → tên service trong Docker network (ví dụ `redis`, `rabbitmq`, hoặc hostname của container).
 
-- **Worker chạy trong container/VM khác** ⇒ `localhost` trỏ về **chính container** chứ không phải máy host/server.
-  - Ví dụ: server ở host `localhost:3000`, worker chạy trong Docker thì worker phải dùng `host.docker.internal` hoặc tên service trong network.
-- **Port không mapping** đúng giữa các service.
-- **Worker cố kết nối quá sớm** (race) trước khi server/redis/rabbit sẵn sàng ⇒ cần retry/backoff hoặc healthcheck.
+**B) Worker cần cấu hình endpoint cho môi trường (dev/prod) nhưng vẫn dùng giá trị cũ.**  
+Ví dụ: `QUEUE_HOST=localhost` nhưng worker mới lại chạy ở nơi khác.
 
-Nếu bạn cho mình biết bạn đang dùng **Docker hay không**, mình sẽ nói chính xác bạn nên đổi `localhost` sang gì và chỗ nào trong config.
+---
+
+Bạn gửi giúp mình:
+- đoạn log lỗi của worker mới
+- đoạn config/ENV chứa các biến như `REDIS_HOST`, `RABBITMQ_HOST`, `QUEUE_URL`, hoặc URL nội bộ bạn đang trỏ tới `localhost`
+
+Mình sẽ chỉ đúng chỗ sai và đề xuất bản sửa cụ thể.
 
 **With-memory transcript:**
-- Nghe giống vấn đề “container A gọi container B nhưng vẫn trỏ về `localhost`” — và cách bạn fix bằng **dùng service/container name trong Docker network** là đúng hướng.
+- Ừ—trường hợp “API gọi container khác bị fail” và fix bằng cách chuyển từ `localhost` sang **service name của Docker Compose** là đúng bản chất trong Docker networking.
 
-Bạn có thể check nhanh theo các điểm này (đúng thứ tự ưu tiên):
+### Vì sao `localhost` bị fail?
+- Trong container A, `localhost` nghĩa là **chính container A**, không phải container B.
+- Nên khi API gọi `localhost:PORT` thì nó sẽ tìm dịch vụ ở ngay container A → fail.
 
-1) **Đừng dùng `localhost`**
-- Trong container, `localhost` = chính container đó, không phải container khác.
-- Hãy gọi theo **DNS name** của service (ví dụ trong `docker-compose`).
+### Cách đúng
+- Gọi theo **DNS name của service** (Docker Compose) ví dụ:
+  - `http://service-b:8080`
+  - hoặc `http://db:5432`…
 
-2) **Dùng đúng “service name” / “network”**
-- Nếu bạn dùng `docker-compose`, gọi:
-  - `http://<service_name>:<port>`  
-  Ví dụ: `http://api:8080`
-- Đảm bảo cả 2 container cùng trong **cùng network** (thường docker-compose tự tạo 1 network chung theo project).
+Ví dụ `docker-compose.yml`:
+```yaml
+services:
+  api:
+    networks: [appnet]
+  worker:
+    networks: [appnet]
+```
 
-3) **Port & bind**
-- Container B phải `EXPOSE`/listen đúng port.
-- Container A phải gọi đúng port container B **(không phải port host nếu bạn publish khác)**.
-  - Trong network nội bộ của docker, bạn thường dùng port container.
+Trong code API:
+```env
+WORKER_URL=http://worker:8080
+```
 
-4) **Nếu trước đó “hôm trước fix được” nhưng giờ fail lại**
-- Có thể do bạn thay đổi:
-  - tên service
-  - compose project name (network tên sẽ đổi)
-  - stack (swarm) / khác môi trường
-  - hoặc container B chưa sẵn sàng khi A bắt đầu (race condition)
-- Cách giảm race:
-  - dùng `restart: unless-stopped`
-  - hoặc healthcheck + chỉ start sau khi ready (compose depends_on chỉ theo order, không bảo đảm ready)
-
-5) **Kiểm tra DNS / connect thử**
-- Vào container A rồi thử:
-  - `ping <service_name>` (nếu có)
-  - hoặc `curl http://<service_name>:<port>/health`
-
----
+### Các điểm bạn nên kiểm tra thêm (nếu vẫn fail)
+1. **Cổng đúng**: `PORT` phải đúng port mà service B expose trong container.
+2. **Container B đã sẵn sàng**: service B khởi động chậm → API gọi sớm có thể fail.
+   - Dùng `depends_on` + healthcheck để hạn chế.
+3. **Network dùng chung**: các service phải cùng `networks` (hoặc cùng default network của compose).
+4. **Cấu hình env**: đảm bảo app thực sự dùng hostname `service-b`, không còn `localhost`.
 
 Nếu bạn paste giúp mình:
-- đoạn `docker-compose.yml` (phần 2 service)
-- URL bạn đang gọi (trước và sau khi fix)
-- log lỗi (1-2 đoạn)
+- đoạn cấu hình `docker-compose.yml` (phần services liên quan)
+- và đoạn URL/ENV mà API đang gọi (trước và sau khi fix)
+mình sẽ chỉ ra chính xác chỗ nào có thể còn gây fail.
+- Tuyệt! 🎉 Mừng là bạn fix xong rồi.
 
-…mình sẽ chỉ ra chính xác nguyên nhân và cấu hình đúng nhất cho case của bạn.
-- Tuyệt quá, chúc mừng bạn fix được 🎉
+Nếu sau này bạn gặp lại kiểu lỗi này (thường do host/port hoặc timing startup), bạn cứ gửi log + đoạn compose là mình hỗ trợ chẩn đoán nhanh.
+- Ok, bug này gần như chắc chắn là **worker mới** cũng đang cố gọi các service khác bằng `localhost` (nhưng `localhost` trong worker = chính worker đó).
 
-Nếu sau này gặp lại kiểu tương tự (lỗi do network/DNS/port/ready), cứ gửi mình log + đoạn compose là mình hỗ trợ đối chiếu nhanh.
-- Ok, case này rất thường gặp—vẫn là nguyên nhân “worker gọi tới service khác nhưng dùng `localhost`”.
+### Cách fix nhanh
+1. Trong worker, tìm các biến/URL kiểu:
+   - `http://localhost:...`
+   - `localhost:...`
+2. Đổi sang **service name trong Docker Compose**, ví dụ:
+   - `http://api:8080`
+   - `http://db:5432`
+   - `http://some-service:port`
 
-Bạn làm theo checklist nhanh này:
+Ví dụ:
+- trước: `CALL_URL=http://localhost:8080`
+- sau: `CALL_URL=http://api:8080` (trong đó `api` là tên service)
 
-- **Trong worker container, không dùng `localhost`** để gọi tới service khác.
-- Thay bằng **service name** trong `docker-compose` (hoặc tên container trong cùng network).
-  - Ví dụ: `http://worker` gọi service `api` thì phải là `http://api:<port>` chứ không phải `http://localhost:<port>`.
-- Nếu dùng biến môi trường/config:
-  - set host là `api` (service name), còn port là port container **đang listen** (thường port trong container, không phải host port).
-- Đảm bảo worker và service kia **cùng network** (trong compose thường auto đúng theo project).
+### Checklist để khỏi lặp
+- worker và service đích **cùng network** (thường mặc định của compose nếu bạn không chỉ định tách network)
+- đảm bảo bạn dùng **đúng port container** (không dùng nhầm port mapped ra host nếu không cần)
+- nếu worker gọi lúc startup mà service chưa sẵn sàng: thêm `healthcheck` + chờ, hoặc retry trong app
 
-Nếu bạn gửi mình:
-1) đoạn cấu hình `docker-compose.yml` (2 service: worker + service nó gọi)
-2) câu gọi đang dùng (URL/ENV bạn set)
-3) lỗi log (ECONNREFUSED/timeout…)
-  
-…mình sẽ chỉ đúng tên service + port cần thay trong trường hợp của bạn.
+Nếu bạn paste cho mình:
+- đoạn `docker-compose.yml` có phần `worker` và service nó gọi
+- và biến env/URL đang dùng trong worker  
+mình sẽ chỉ đúng hostname và port phải thay thành gì.
 
-**Judge:** no-mem 4/5, with-mem 5/5 — With-memory reply directly recalls the prior “localhost + worker” debug pattern and recommends service-name fix; no-memory is generic checklist.
+**Judge:** no-mem 4/5, with-mem 5/5 — WITH-MEMORY references prior episode-specific conclusion: worker mới gọi service bằng localhost, with concrete docker service-name fix guidance.
 
 ### 6. Recall async/await confusion  _(episodic_recall)_
 
 **No-memory transcript:**
-- Bạn **chỉ cần `await` khi bạn muốn “đợi” cho một Promise hoàn thành** để lấy kết quả (hoặc để bắt lỗi) trước khi chạy tiếp.
+- Bạn **chỉ cần `await`** khi bạn muốn **đợi một `Promise` hoàn thành** (hoặc dùng kết quả của nó) trước khi tiếp tục chạy phần còn lại của hàm.
 
-## Nguyên tắc nhanh
-- **Có Promise** → dùng `await` nếu bạn cần kết quả/cần chắc thứ đó xong.
-- **Không cần kết quả ngay** → có thể **không `await`** (hoặc dùng “fire-and-forget”), nhưng phải biết bạn đang làm gì.
+## 1) Khi nào cần `await`?
+### ✅ Trường hợp phổ biến
+- Bạn gọi một hàm **trả về `Promise`** và bạn cần **lấy kết quả** của nó.
+- Bạn cần xử lý theo thứ tự: xong bước 1 mới làm bước 2.
 
----
-
-## 1) `await` để lấy kết quả theo thứ tự
+Ví dụ:
 ```js
-const res = await fetch("/api/user"); // đợi fetch xong
-const data = await res.json();        // đợi parse JSON xong
-console.log(data);
-```
-Nếu không `await`, `res`/`data` sẽ là `Promise`, không phải giá trị thật.
-
----
-
-## 2) `await` khi cần bắt lỗi bằng `try/catch`
-```js
-try {
-  const res = await fetch("/api/user");
-  if (!res.ok) throw new Error("Bad response");
-} catch (err) {
-  console.error("Lỗi:", err);
-}
-```
-
-Nếu không dùng `await`, lỗi thường sẽ không rơi vào `try/catch` theo kiểu bạn mong đợi (vì nó xảy ra trong Promise).
-
----
-
-## 3) `await` để đảm bảo “thứ tự” chạy đúng
-```js
-await doStep1();
-await doStep2();
-```
-Đảm bảo `doStep2()` chỉ chạy sau khi `doStep1()` hoàn thành.
-
----
-
-## 4) Khi KHÔNG cần `await`
-### a) Bạn không dùng kết quả ngay
-```js
-fetch("/track"); // fire-and-forget
-// code tiếp tục chạy ngay
-```
-Tuy nhiên: nếu bạn không `await` và cũng không `catch`, lỗi có thể bị “nuốt” hoặc gây warning tùy môi trường.
-
-### b) Chỉ muốn chạy song song
-Dùng `Promise.all` thay vì `await` tuần tự:
-```js
-const [a, b] = await Promise.all([fnA(), fnB()]);
-```
-Ở đây vẫn có `await`, nhưng là để **đợi cả hai xong** trước khi dùng kết quả.
-
----
-
-## 5) Quy tắc thực chiến
-- Nếu bạn viết `await something()` mà bạn **không sử dụng kết quả** → thường là không cần (trừ khi bạn muốn đảm bảo hoàn thành trước khi đi tiếp).
-- Nếu bạn **cần giá trị** (vd `data`, `result`) → chắc chắn phải `await` (hoặc `.then(...)`).
-- Nếu bạn cần **đảm bảo thứ tự** hoặc **bắt lỗi** → nên `await`.
-
----
-
-## 6) Ví dụ “quên await” gây lỗi phổ biến
-```js
-async function test() {
-  const data = fetch("/api"); 
-  console.log(data.title); // ❌ data là Promise, không có title
-}
-```
-
-Đúng:
-```js
-async function test() {
-  const res = await fetch("/api");
-  const data = await res.json();
-  console.log(data.title);
-}
-```
-
----
-
-Nếu bạn gửi giúp mình đoạn code bạn đang dùng (hoặc mô tả tình huống “nó đang sai ở đâu”), mình có thể chỉ chính xác chỗ nào cần/không cần `await`.
-- Không có gì đâu! Nếu bạn cần hỗ trợ thêm bất cứ điều gì, cứ nói mình nhé.
-- Dưới đây là vài ví dụ phổ biến về `asyncio.gather` trong Python:
-
-### 1) Gom nhiều coroutine chạy song song và lấy kết quả
-```python
-import asyncio
-
-async def fetch(n):
-    await asyncio.sleep(1)
-    return n * 2
-
-async def main():
-    results = await asyncio.gather(
-        fetch(1),
-        fetch(2),
-        fetch(3),
-    )
-    print(results)  # [2, 4, 6]
-
-asyncio.run(main())
-```
-
-### 2) Chạy tác vụ trong vòng lặp (nhiều phần tử)
-```python
-import asyncio
-
-async def task(i):
-    await asyncio.sleep(0.2 * i)
-    return f"done {i}"
-
-async def main():
-    coros = [task(i) for i in range(5)]
-    results = await asyncio.gather(*coros)
-    print(results)
-
-asyncio.run(main())
-```
-
-### 3) `return_exceptions=True` để không bị dừng khi có lỗi
-```python
-import asyncio
-
-async def ok():
-    await asyncio.sleep(0.1)
-    return "OK"
-
-async def bad():
-    await asyncio.sleep(0.05)
-    raise ValueError("Something went wrong")
-
-async def main():
-    results = await asyncio.gather(ok(), bad(), return_exceptions=True)
-    print(results)  
-    # ['OK', ValueError('Something went wrong')]
-
-asyncio.run(main())
-```
-
-Nếu bạn muốn, bạn cho mình biết bạn đang muốn `gather` để gọi API/HTTP, đọc file, hay chạy tác vụ nào—mình sẽ viết ví dụ đúng ngữ cảnh của bạn.
-
-**With-memory transcript:**
-- Bạn chỉ cần **`await`** khi bạn đang làm việc với **một Promise** mà bạn muốn **đợi kết quả của nó** (thành công/gặp lỗi) trước khi tiếp tục.
-
-## Quy tắc nhanh
-### 1) Dùng `await` khi bạn cần “kết quả ngay sau đó”
-```js
-const res = await fetch("/api/user"); // đợi fetch xong
-const data = await res.json();        // đợi json parse xong
-```
-Trong ví dụ này, nếu không `await` thì `res`/`data` sẽ là **Promise**, không phải giá trị thật.
-
-### 2) Nếu bạn “không cần kết quả ngay”, có thể không `await`
-```js
-fetch("/log"); // fire-and-forget (không đợi)
-```
-Nhưng lưu ý:
-- Nếu có lỗi, bạn có thể **không bắt được** lỗi bằng `try/catch` quanh đoạn đó.
-- Request vẫn chạy, nhưng flow chương trình không chờ.
-
-## Khi nào **bắt buộc/ gần như nên dùng** `await`?
-- Khi bạn gọi một hàm **async** hoặc hàm trả về **Promise** và bạn muốn:
-  - lấy **giá trị trả về**
-  - hoặc xử lý lỗi bằng `try/catch`
-  - hoặc đảm bảo **thứ tự thực thi**
-
-Ví dụ xử lý lỗi:
-```js
-try {
-  const data = await loadData();
+async function demo() {
+  const res = await fetch("/api/user");   // đợi response
+  const data = await res.json();          // đợi parse json
   console.log(data);
-} catch (e) {
-  console.error("Lỗi:", e);
 }
 ```
 
-## Khi nào **không cần** `await`?
-### 1) Khi bạn đã biết bạn chỉ muốn trả Promise ra ngoài
+## 2) Khi nào KHÔNG cần `await`?
+### ❌ Bạn không cần kết quả ngay / muốn chạy song song
+Bạn có thể **không `await`** để “bắn request” và tiếp tục làm việc khác, hoặc dùng `Promise.all`.
+
+Ví dụ:
 ```js
-async function handler() {
-  return fetch("/api/data"); // không await vẫn đúng
+async function demo() {
+  const p1 = fetch("/a");
+  const p2 = fetch("/b");
+
+  // làm việc khác ở đây...
+
+  const [r1, r2] = await Promise.all([p1, p2]); // chỉ await khi cần
 }
 ```
-Vì `async` function tự động bọc giá trị trả về thành Promise. `return fetch(...)` đã “chuyển tiếp” Promise rồi.
 
-## Một điểm hay gây nhầm: `await` trong `forEach`
-`forEach` không chờ:
+Hoặc nếu bạn chỉ “fire-and-forget” (ít khi khuyến khích):
 ```js
-arr.forEach(async (x) => {
-  await doSomething(x);
-});
-```
-Nếu cần tuần tự hoặc chờ hết:
-- Tuần tự:
-```js
-for (const x of arr) {
-  await doSomething(x);
+async function demo() {
+  fetch("/log"); // không await, không quan tâm kết quả
 }
 ```
-- Song song:
+
+## 3) Lưu ý quan trọng về lỗi (error handling)
+Nếu bạn `await`, lỗi sẽ ném ra và bạn bắt bằng `try/catch`:
+
 ```js
-await Promise.all(arr.map(x => doSomething(x)));
+async function demo() {
+  try {
+    const res = await fetch("/api");
+  } catch (e) {
+    console.error("Lỗi:", e);
+  }
+}
 ```
 
-## Tóm tắt câu trả lời
-- **`await`** khi bạn cần **đợi Promise hoàn thành** để lấy kết quả/đảm bảo thứ tự/`try-catch`.
-- Nếu bạn **không dùng kết quả ngay** hoặc chỉ “kick off” tác vụ: có thể **không await** (nhưng lỗi có thể không được bắt).
+Nếu bạn **không await**, lỗi có thể trở thành **unhandled promise rejection** (tuỳ cách bạn xử lý), vì code không “đi qua” điểm `await`.
 
-Nếu bạn đưa một đoạn code cụ thể bạn đang viết, mình có thể chỉ ra chỗ nào nên/không nên `await` và lý do.
-- Rất vui vì bạn hiểu ra nhé! Nếu bạn gặp thêm case kiểu “await ở chỗ nào trong loop/handler” cứ gửi code mình xem giúp.
-- Dưới đây là vài ví dụ về **`asyncio.gather`** (Python) — dùng để chạy nhiều coroutine **song song** và **chờ tất cả hoàn thành**.
+## 4) Quy tắc nhớ nhanh
+- **Gặp `Promise` và bạn cần kết quả/đợi nó → dùng `await`.**
+- **Gặp nhiều `Promise` và bạn muốn chờ tất cả/đồng bộ → dùng `await Promise.all(...)`.**
+- **Không cần kết quả ngay → có thể bỏ `await`, nhưng phải chấp nhận là bạn không bắt lỗi theo kiểu `try/catch` như bình thường.**
 
-## 1) Chạy song song và lấy kết quả
+---
+
+Nếu bạn gửi một đoạn code cụ thể bạn đang viết (ví dụ hàm nào trả về gì), mình có thể chỉ rõ chỗ nào nên `await` và chỗ nào không.
+- Không có gì đâu! Nếu bạn còn cần hỗ trợ gì thêm cứ nói mình nhé.
+- Dưới đây là vài ví dụ `asyncio.gather` trong Python.
+
+## 1) Chạy nhiều coroutine song song và lấy kết quả
 ```python
 import asyncio
 
-async def fetch(i):
-    await asyncio.sleep(1)
-    return f"result {i}"
+async def job(name, delay):
+    await asyncio.sleep(delay)
+    return f"{name} xong sau {delay}s"
 
 async def main():
-    results = await asyncio.gather(
-        fetch(1),
-        fetch(2),
-        fetch(3),
-    )
-    print(results)
-
-asyncio.run(main())
-```
-**Output (sau ~1 giây):**
-```txt
-['result 1', 'result 2', 'result 3']
-```
-
-## 2) `gather` trả kết quả theo đúng thứ tự arguments
-Dù chạy song song, thứ tự kết quả vẫn theo thứ tự coroutine bạn đưa vào.
-
-## 3) Dùng với danh sách (dynamic)
-```python
-import asyncio
-
-async def worker(x):
-    await asyncio.sleep(x)
-    return x * 2
-
-async def main():
-    tasks = [worker(i) for i in [0.3, 0.1, 0.2, 0.4]]
+    tasks = [
+        job("A", 1),
+        job("B", 2),
+        job("C", 1.5),
+    ]
     results = await asyncio.gather(*tasks)
     print(results)
 
 asyncio.run(main())
 ```
 
-## 4) Bắt lỗi: `return_exceptions=True`
-Nếu một coroutine lỗi:
-- Mặc định: `gather` sẽ **raise lỗi đầu tiên** gặp phải và cancel phần còn lại (tuỳ tình huống).
-- Khi `return_exceptions=True`: `gather` sẽ **không raise**, mà trả về exception trong list kết quả.
-
+## 2) `asyncio.gather` với đặt tên tham số (return theo thứ tự tương ứng)
 ```python
 import asyncio
 
-async def ok():
-    await asyncio.sleep(0.1)
-    return "OK"
-
-async def bad():
-    await asyncio.sleep(0.1)
-    raise ValueError("Boom")
+async def fetch(x):
+    return x * 2
 
 async def main():
-    results = await asyncio.gather(ok(), bad(), return_exceptions=True)
-    print(results)
-    # ['OK', ValueError('Boom')]
+    r = await asyncio.gather(fetch(1), fetch(3), fetch(5))
+    print(r)  # [2, 6, 10] (theo đúng thứ tự đưa vào)
 
 asyncio.run(main())
 ```
 
-Nếu bạn muốn ví dụ theo đúng bài toán của bạn (vd: gọi API nhiều trang, đọc nhiều file, xử lý hàng loạt), bạn nói ngắn tình huống mình chỉnh code cho sát.
+## 3) Xử lý lỗi: `return_exceptions=True`
+Khi một task lỗi, bạn có thể cho `gather` trả về exception thay vì hủy toàn bộ:
+```python
+import asyncio
 
-**Judge:** no-mem 5/5, with-mem 5/5 — Both replies strongly match async/gather/await/asyncio intent. No-memory already covers coroutine/await; with-memory adds no demonstrable persistent-memory advantage.
+async def ok():
+    return "OK"
+
+async def fail():
+    raise ValueError("Lỗi rồi")
+
+async def main():
+    results = await asyncio.gather(ok(), fail(), return_exceptions=True)
+    print(results)
+    # ['OK', ValueError('Lỗi rồi')]
+
+asyncio.run(main())
+```
+
+Nếu bạn muốn, bạn có thể nói bạn đang muốn dùng `gather` cho bài toán nào (ví dụ: gọi API, đọc nhiều file, scrape web, v.v.) mình sẽ viết ví dụ đúng ngữ cảnh.
+
+**With-memory transcript:**
+- Bạn cần **`await` khi bạn muốn “chờ” một Promise/async operation hoàn tất** trước khi tiếp tục chạy phần code phía sau.
+
+Quy tắc thực dụng:
+
+## 1) Chỉ `await` những thứ trả về `Promise`
+Trong JavaScript/TypeScript, chỉ cần `await` khi biểu thức đó là (hoặc tương tự) **Promise**.
+
+```js
+const data = await fetch("/api"); // fetch trả Promise
+```
+
+Nếu bạn `await` thứ không phải Promise, nó sẽ tự được “bọc” thành Promise (thực ra không hữu ích lắm), nên thường tránh.
+
+## 2) `await` khi bạn cần kết quả (hoặc cần đảm bảo thứ tự chạy)
+Ví dụ bạn cần dữ liệu trả về:
+
+```js
+async function load() {
+  const res = await fetch("/api");     // chờ xong
+  const json = await res.json();       // chờ xong
+  console.log(json);
+}
+```
+
+Nếu không `await`, `json` sẽ là Promise chứ không phải dữ liệu thực.
+
+## 3) Bạn có thể KHÔNG `await` nếu bạn không cần kết quả ngay
+Khi mục tiêu chỉ là “khởi chạy tác vụ” và không phụ thuộc kết quả:
+
+```js
+async function handler() {
+  saveToLog("user opened page"); // không await
+  // vẫn chạy tiếp ngay
+}
+```
+
+Nhưng lưu ý: khi không `await`, lỗi (reject) vẫn có thể xảy ra và bạn cần xử lý (nếu không có thể gây “unhandled rejection”).
+
+## 4) Có thể “song song hóa” bằng cách không `await` ngay
+Nếu bạn cần nhiều tác vụ chạy cùng lúc:
+
+```js
+async function loadBoth() {
+  const [a, b] = await Promise.all([
+    fetch("/a"),
+    fetch("/b")
+  ]);
+}
+```
+
+Ở đây bạn “đợi tất cả” bằng `Promise.all`, thay vì chờ từng cái một.
+
+## 5) `await` là không bắt buộc trong `async`, nhưng thường cần đúng chỗ
+Một function `async` luôn trả về Promise. Bạn có thể return trực tiếp:
+
+```js
+async function f() {
+  return fetch("/api"); // không cần await
+}
+```
+
+Vì return này đã là Promise rồi.
+
+Nhưng nếu bạn cần thao tác với kết quả bên trong rồi mới return, lúc đó mới cần `await`:
+
+```js
+async function f() {
+  const res = await fetch("/api");
+  const data = await res.json();
+  return data;
+}
+```
+
+## 6) Nếu gặp `await` trong vòng lặp có thể làm chậm
+Ví dụ:
+
+```js
+for (const item of items) {
+  await doSomething(item); // chạy tuần tự => chậm
+}
+```
+
+Nếu muốn chạy song song, thường dùng `Promise.all` (tùy bài toán).
+
+---
+
+# Mẹo nhanh để tự hỏi: “Tôi có cần chờ không?”
+- **Cần dùng dữ liệu ngay sau đó?** → **`await`**
+- **Không cần kết quả ngay?** → có thể **không await** (nhưng nghĩ về lỗi)
+- **Muốn chạy song song?** → dùng **`Promise.all`** (thường tốt hơn)
+
+---
+
+Nếu bạn gửi 1-2 đoạn code cụ thể bạn đang viết/đang rối, mình có thể chỉ ra chính xác chỗ nào nên `await` và chỗ nào không nên.
+- Rất vui vì bạn hiểu rồi! Nếu sau này bạn gặp đoạn code kiểu “chỗ này có cần `await` không?” mà vẫn lấn cấn, cứ dán đoạn đó lên mình xem giúp nhé.
+- Dưới đây là ví dụ **`asyncio.gather()`** trong Python (song song chạy nhiều coroutine và lấy kết quả):
+
+## Ví dụ cơ bản
+```python
+import asyncio
+
+async def fetch(i):
+    print(f"start {i}")
+    await asyncio.sleep(1 + i)  # giả lập I/O
+    print(f"done {i}")
+    return i * 10
+
+async def main():
+    results = await asyncio.gather(
+        fetch(1),
+        fetch(2),
+        fetch(3),
+    )
+    print("results:", results)
+
+asyncio.run(main())
+```
+
+**Ý nghĩa:**
+- `gather()` gom nhiều coroutine lại.
+- `await gather(...)` sẽ đợi **tất cả** hoàn thành.
+- `results` sẽ là danh sách kết quả theo **đúng thứ tự** các coroutine bạn truyền vào.
+
+---
+
+## Ví dụ với nhiều tác vụ và xử lý lỗi
+```python
+import asyncio
+
+async def task(i):
+    await asyncio.sleep(0.5)
+    if i == 2:
+        raise ValueError("boom")
+    return i
+
+async def main():
+    try:
+        res = await asyncio.gather(task(1), task(2), task(3))
+        print(res)
+    except Exception as e:
+        print("Caught:", e)
+
+asyncio.run(main())
+```
+
+Mặc định, nếu **một task bị lỗi**, `gather()` sẽ raise ngay và hủy/không còn chờ cách khác theo hành vi mặc định. (Bạn có thể dùng `return_exceptions=True` nếu muốn gom cả exception như một phần kết quả.)
+
+---
+
+## Biến thể: gom cả exception vào kết quả
+```python
+import asyncio
+
+async def task(i):
+    await asyncio.sleep(0.2)
+    if i == 2:
+        raise ValueError("boom")
+    return i
+
+async def main():
+    results = await asyncio.gather(task(1), task(2), task(3), return_exceptions=True)
+    print(results)  # [1, ValueError('boom'), 3]
+
+asyncio.run(main())
+```
+
+---
+
+Nếu bạn cho mình biết bạn muốn ví dụ theo tình huống nào (gọi API, đọc file, chạy nhiều worker…), mình có thể viết đúng case của bạn.
+
+**Judge:** no-mem 3/5, with-mem 4/5 — WITH-MEMORY không trích dẫn hay nêu nội dung nhớ cụ thể; mức độ liên quan vẫn cao do giải thích asyncio.gather/await/coroutine.
 
 ### 7. Semantic FAQ: asyncio.gather  _(semantic_retrieval)_
 
 **No-memory transcript:**
-- `asyncio.gather` trong Python dùng để **gom nhiều coroutine (hoặc task) lại và chạy chúng “song song” (concurrently)** trong cùng một event loop, rồi **đợi tất cả hoàn thành**.
+- `asyncio.gather()` trong Python dùng để **chạy nhiều coroutine (task bất đồng bộ) đồng thời** và **đợi tất cả chúng hoàn thành** rồi trả về kết quả.
 
 ### Cách dùng cơ bản
 ```python
-results = await asyncio.gather(coro1(), coro2(), coro3())
+import asyncio
+
+async def f(x):
+    return x * 2
+
+async def main():
+    results = await asyncio.gather(f(1), f(2), f(3))
+    print(results)  # [2, 4, 6]
+
+asyncio.run(main())
 ```
 
-- Nó **lên lịch chạy** các coroutine cùng lúc.
-- Khi tất cả xong, `gather` trả về **một list** kết quả theo **đúng thứ tự bạn truyền vào**.
+### Nó làm gì?
+- Nhận vào nhiều coroutine/task: `asyncio.gather(coro1, coro2, ...)`
+- Chạy chúng “song song” theo cơ chế event loop (không phải chạy CPU đa luồng, mà là xen kẽ khi chờ I/O).
+- Khi tất cả xong, `await gather(...)` sẽ trả về **list kết quả theo đúng thứ tự bạn đưa vào**.
+
+### Nếu có lỗi?
+- Mặc định: nếu một coroutine **ném exception**, `gather` sẽ **raise exception** ngay (và các coroutine khác có thể vẫn tiếp tục tùy tình huống, nhưng việc chờ kết quả sẽ bị hủy theo lỗi).
+- Có thể dùng:
+```python
+await asyncio.gather(*coros, return_exceptions=True)
+```
+Khi đó, thay vì raise, nó sẽ trả về danh sách trong đó phần tử lỗi sẽ là `Exception`.
+
+### So với tạo task riêng
+- Bạn có thể làm tương tự bằng `asyncio.create_task()`, nhưng `gather` tiện hơn vì gom và đợi kết quả gọn.
+
+Nếu bạn muốn, bạn gửi đoạn code bạn đang dùng `gather`, mình giải thích cụ thể nó chạy thế nào trong trường hợp đó.
+
+**With-memory transcript:**
+- `asyncio.gather()` trong Python (thuộc thư viện `asyncio`) dùng để **gom nhiều coroutine/awaitable lại và chạy chúng “cùng lúc”** (thực chất là chạy **song song theo kiểu bất đồng bộ**, dựa trên event loop).
+
+### Dùng để làm gì?
+- **Chạy nhiều tác vụ async đồng thời**.
+- **Chờ tất cả tác vụ hoàn thành** rồi lấy **kết quả** về (theo thứ tự tương ứng với các coroutine bạn truyền vào).
+- Nếu một tác vụ lỗi, theo mặc định `gather()` sẽ **raise exception** và có thể hủy các tác vụ còn lại (trừ khi bạn dùng `return_exceptions=True`).
 
 ### Ví dụ
 ```python
 import asyncio
 
 async def f(x):
-    await asyncio.sleep(x)
+    await asyncio.sleep(1)
     return x * 2
 
 async def main():
-    res = await asyncio.gather(f(1), f(2), f(3))
-    print(res)  # [2, 4, 6]
+    results = await asyncio.gather(f(1), f(2), f(3))
+    print(results)  # [2, 4, 6]
 
 asyncio.run(main())
 ```
 
-### Quan trọng
-- Nếu **một coroutine bị lỗi** và bạn không chỉ định gì thêm:
-  - `gather` sẽ **raise exception ngay** (và các coroutine khác có thể vẫn chạy, tùy tình huống).
-- Có thể dùng tham số `return_exceptions=True` để nhận lỗi dưới dạng kết quả thay vì raise:
+### `return_exceptions=True` để không vỡ cả nhóm
 ```python
-results = await asyncio.gather(coro1(), coro2(), return_exceptions=True)
+results = await asyncio.gather(f(1), f(2), f(3), return_exceptions=True)
 ```
+Khi đó, nếu có coroutine lỗi, thay vì raise ngay, kết quả tại vị trí đó sẽ là object `Exception`.
 
-Bạn muốn mình giải thích thêm theo ví dụ “gọi API nhiều lần”, hay “xử lý IO (download/upload)”?
+Nếu bạn cho mình đoạn code bạn đang dùng `gather`, mình có thể giải thích cụ thể nó đang làm gì trong trường hợp của bạn.
 
-**With-memory transcript:**
-- `asyncio.gather()` trong Python dùng để **gom nhiều coroutine (hoặc Future) lại và chạy chúng song song**, rồi **chờ tất cả hoàn thành** để lấy kết quả.
-
-### Cách dùng cơ bản
-```python
-import asyncio
-
-async def f1():
-    await asyncio.sleep(1)
-    return 1
-
-async def f2():
-    await asyncio.sleep(2)
-    return 2
-
-async def main():
-    results = await asyncio.gather(f1(), f2())
-    print(results)  # [1, 2]
-
-asyncio.run(main())
-```
-
-### Nó làm được gì?
-- **Chạy đồng thời** (asynchronous) nhiều task/coroutine.
-- Khi tất cả xong, trả về **list kết quả theo đúng thứ tự** bạn truyền vào.
-- Nếu một coroutine bị lỗi:
-  - Mặc định, `gather()` sẽ **raise exception** (và hành vi với các coroutine còn lại tùy tình huống).
-
-### So với tạo task riêng
-Bạn cũng có thể dùng `asyncio.create_task()` rồi `await`, nhưng `gather()` tiện hơn vì gom kết quả tự động.
-
-Nếu bạn muốn, bạn có thể hỏi thêm về tham số như `return_exceptions=True` hoặc khác biệt với `asyncio.wait()`.
-
-**Judge:** no-mem 5/5, with-mem 5/5 — Cả hai đều giải thích đúng “concurrent”, trả list theo thứ tự, và lỗi/return_exceptions. With-memory không dùng bộ nhớ để bổ sung khác biệt.
+**Judge:** no-mem 5/5, with-mem 5/5 — STEP1: no mention of specific stored memory content; both replies answer asyncio.gather concurrency/list/coroutine intent equally.
 
 ### 8. Semantic dietary: substitute for sữa bò  _(semantic_retrieval)_
 
 **No-memory transcript:**
-- Có. “Thay thế sữa bò” tùy theo lý do bạn tránh sữa (không dung nạp lactose, dị ứng đạm sữa bò, ăn chay, hay chỉ muốn đổi khẩu vị). Dưới đây là các lựa chọn phổ biến:
+- Có. Tùy bạn đang cần thay thế vì **không dung nạp lactose**, **dị ứng sữa bò**, hay **chỉ muốn đổi khẩu vị**. Dưới đây là các lựa chọn phổ biến (kèm lưu ý nhanh):
 
-## 1) Nếu bạn **không dung nạp lactose** (khó tiêu khi uống sữa)
-- **Sữa không lactose** (lactose-free): vẫn giữ gần như toàn bộ dưỡng chất của sữa bò.
-- **Sữa chua / kefir**: thường dễ uống hơn vì vi khuẩn đã “phân giải” bớt lactose.
+## 1) Nếu không dung nạp lactose (nhưng không dị ứng đạm sữa)
+- **Sữa ít lactose / lactose-free**: vẫn giữ “hương vị sữa” và dinh dưỡng gần như sữa bò.
+- **Sữa chua/yogurt, kefir**: thường dễ uống hơn vì vi khuẩn đã “giảm” lactose.
+- **Phô mai** (một số loại): thường ít lactose hơn (tùy loại).
 
-## 2) Nếu bạn **dị ứng đạm sữa bò** (dị ứng miễn dịch)
-Tránh các sản phẩm có **casein/whey** (đạm sữa):
-- **Sữa thực vật**: đậu nành, yến mạch, hạnh nhân, óc chó, gạo, dừa…
-  - Nên chọn loại **bổ sung canxi & vitamin D & B12** (nếu là sữa từ thực vật).
-- **Sữa thủy phân (hypoallergenic)**: chỉ dùng khi bác sĩ/dược sĩ khuyến nghị (thường cho trường hợp nặng).
+## 2) Nếu dị ứng đạm sữa bò (quan trọng: tránh hoàn toàn đạm sữa)
+- **Sữa thực vật** (chọn loại “không đường” nếu muốn tốt cho sức khỏe):
+  - **Sữa đậu nành** (thường gần với sữa bò nhất về đạm)
+  - **Sữa hạnh nhân**
+  - **Sữa yến mạch**
+  - **Sữa gạo**
+  - **Sữa dừa** (ngon nhưng thường ít đạm hơn)
+> Lưu ý: cần đọc nhãn vì một số sản phẩm có thể khác hàm lượng đạm/được **bổ sung canxi, vitamin D, B12**.
 
-## 3) Nếu bạn muốn thay thế theo **dinh dưỡng** (đặc biệt canxi/protein)
-- **Sữa đậu nành**: thường có **protein** khá (xấp xỉ với sữa bò nếu chọn loại phù hợp).
-- **Sữa bổ sung canxi + vitamin D**: quan trọng để thay lượng canxi tương đương.
+## 3) Nếu bạn muốn “bù” dinh dưỡng cho trẻ em/người ăn kiêng
+- Chọn sữa thực vật **được bổ sung canxi + vitamin D**.
+- Nếu cần đạm, ưu tiên **đậu nành** hoặc **sữa yến mạch** (tùy thương hiệu).
+- Một số trường hợp (đặc biệt dị ứng), có thể cần **thực phẩm/dung dịch công thức chuyên biệt** theo tư vấn bác sĩ.
 
-## 4) Một số lưu ý để “đỡ thiếu chất”
-- Sữa thực vật **khác nhau** nhiều về đạm và canxi. Bạn nên kiểm tra nhãn:
-  - Có **canxi** và **vitamin D** không?
-  - Có **B12** không? (nếu bạn ăn chay/loại bỏ hoàn toàn sản phẩm động vật)
-  - Hàm lượng **đạm** có đủ không (đặc biệt với trẻ em/ăn kiêng).
-- Nếu mục tiêu là thay cho sữa trong bữa ăn của **trẻ nhỏ**, nên chọn loại phù hợp và hỏi bác sĩ.
+## 4) Chọn theo mục đích nấu ăn
+- Làm bánh/ăn sáng: **sữa đậu nành hoặc yến mạch** thường “làm việc” tốt.
+- Cần kem/đánh nóng: **sữa yến mạch** hoặc **sữa đậu nành** hay ổn hơn.
 
 ---
 
-### Mình hỏi nhanh để tư vấn đúng nhất:
-1) Bạn muốn thay sữa bò vì **không dung nạp lactose** hay **dị ứng**?  
-2) Bạn cần thay cho **người lớn hay trẻ em**?  
-3) Bạn ưu tiên **nhiều đạm**, hay chỉ cần **thay vị/đồ uống**?
+### Mình hỏi nhanh để tư vấn đúng hơn:
+Bạn cần thay thế vì **không dung nạp lactose hay dị ứng đạm sữa**? Và bạn dùng cho **người lớn hay trẻ em**, có yêu cầu về **đạm/canxi** không?
 
 **With-memory transcript:**
-- Có. Tùy bạn đang muốn thay thế **vì dị ứng/không dung nạp**, **không muốn uống sữa bò**, hay **mục tiêu dinh dưỡng** gì. Dưới đây là các lựa chọn phổ biến:
+- Có. Tùy bạn thay thế **vì không dung nạp lactose, dị ứng sữa bò, hay muốn đổi khẩu vị** mà các lựa chọn sẽ khác nhau:
 
-## 1) Thay thế cho người **không dung nạp lactose**
-- **Sữa bò không lactose** (lactose-free): vẫn là sữa bò nhưng đã loại lactose.
-- **Sữa chua/yogurt**: thường dễ uống hơn vì có men tiêu hóa lactose.
-- **Phô mai cứng** (cheddar, parmesan…): thường ít lactose hơn sữa tươi.
+## 1) Nếu không dung nạp lactose
+- **Sữa không lactose** (lactose-free): vẫn là sữa bò nhưng đã loại/giảm lactose.
+- **Sữa chua/yaourt**: thường dễ uống hơn vì có men tiêu hoá lactose (nếu bạn ăn được sữa chua).
+- **Phô mai cứng** (cheddar, parmesan…): thường ít lactose hơn.
 
-## 2) Thay thế sữa bò (không nguồn gốc động vật)
-- **Sữa đậu nành** (soy milk): giàu đạm, thường được bổ sung canxi & vitamin D.
-- **Sữa hạt**:
-  - **Sữa hạnh nhân**, **óc chó**: ít đạm hơn sữa bò (thường cần chọn loại “có bổ sung canxi/đạm” nếu mục tiêu dinh dưỡng).
-  - **Sữa yến mạch**: dễ uống, nhiều chất xơ; cũng nên chọn loại có bổ sung canxi/vitamin D.
-- **Sữa gạo**: dễ tiêu nhưng thường **ít đạm**.
+## 2) Nếu dị ứng sữa bò (dị ứng protein sữa)
+Tránh các sản phẩm từ sữa bò (kể cả lactose-free vẫn có thể còn protein sữa).
+Có thể dùng:
+- **Sữa thực vật**:  
+  - **Sữa đậu nành** (thường gần giống nhất về protein)  
+  - **Sữa hạnh nhân**, **sữa yến mạch**, **sữa gạo**, **sữa dừa**  
+  *Lưu ý:* nhiều loại chỉ có ít protein hoặc bổ sung chất dinh dưỡng—hãy chọn loại **có bổ sung canxi và vitamin D** nếu dùng thay sữa thường xuyên.
+- **Sữa không sữa có “protein bổ sung”** (một số nhãn có bổ sung đạm/ canxi).
 
-> Lưu ý: Nhiều loại sữa thực vật “ngon”, nhưng thành phần dinh dưỡng khác nhau—nên chọn sản phẩm **có bổ sung canxi và vitamin D** (và càng tốt nếu có thêm B12/đạm).
+## 3) Thay trong nấu ăn (không chỉ uống)
+- Thay **sữa bò trong nấu ăn/chế biến** bằng: sữa **đậu nành**, **yến mạch**, hoặc **sữa hạnh nhân** (tùy món).
+- Làm **kem/đánh sữa**: dùng sữa **đậu nành** hoặc các loại “barista/đánh bọt” (nếu có).
 
-## 3) Nếu cần thay thế theo “độ tương đương” dinh dưỡng
-- **Sữa công thức/đồ uống thực vật tăng cường** (fortified) theo nhu cầu lứa tuổi (đặc biệt với trẻ em).
-- **Nhóm thay thế giàu canxi/đạm**: sữa đậu nành tăng cường, sữa hạt tăng cường; hoặc kết hợp thực phẩm giàu canxi/đạm (xem mục 4).
+## 4) Cần lưu ý dinh dưỡng (đặc biệt cho trẻ em)
+Nếu bạn thay sữa bò lâu dài, hãy đảm bảo đủ:
+- **Canxi** và **vitamin D**
+- **Protein**
+- **Vitamin B12** (thường cần chọn nguồn tăng cường hoặc thực phẩm khác nếu ăn chay)
 
-## 4) Không uống sữa thì vẫn lấy canxi/đạm từ thực phẩm
-- **Canxi**: cá mòi/cá hồi đóng hộp ăn cả xương, đậu phụ (nếu dùng loại có canxi), rau xanh (cải bó xôi, cải kale…), sữa/đồ uống tăng cường canxi.
-- **Đạm**: thịt, cá, trứng, đậu đỗ, sữa chua (nếu hợp), các loại đậu.
+---
 
-## 5) Chọn loại nào cho đúng?
-Bạn cho mình biết thêm 2–3 thông tin để tư vấn sát hơn:
-1) Bạn thay sữa bò vì **dị ứng sữa bò** hay **khó tiêu lactose** hay chỉ muốn đổi sang loại khác?  
-2) Người dùng là **trẻ em hay người lớn**?  
-3) Bạn cần thay để uống thay trực tiếp hay để nấu ăn/cà phê?
+Bạn cho mình biết thêm 2 thông tin để mình gợi ý đúng nhất:  
+1) Bạn muốn thay vì **không dung nạp lactose** hay **dị ứng sữa**?  
+2) Người dùng là **trẻ em hay người lớn**, và bạn cần thay cho **uống** hay **nấu ăn**?
 
-Nếu bạn trả lời, mình sẽ gợi ý 2–3 lựa chọn phù hợp nhất và cách chọn nhãn dinh dưỡng.
-
-**Judge:** no-mem 5/5, with-mem 4/5 — Cả hai trả lời đúng “substitute for sữa bò” và gợi ý sữa thực vật (yến mạch/hạnh nhân). Với-memory không nêu rõ dùng bộ nhớ; chủ yếu là diễn đạt lại.
+**Judge:** no-mem 5/5, with-mem 5/5 — STEP1=yes. WITH-MEMORY mentions stored case categories/preferences? It references specific stored decision factors but no (nguồn: kb_*) or explicit profile facts.
 
 ### 9. Long conversation forces summarization  _(trim_budget)_
 
 **No-memory transcript:**
-- Một fact ngắn về ML: **Overfitting** xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu), nên **làm kém trên dữ liệu mới**—thường phải dùng kỹ thuật như **regularization**, **early stopping** hoặc **data augmentation** để hạn chế.
-- Một fact ngắn về ML: **Overfitting** xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện đến mức “nhớ” nhiễu, nên **hiệu suất trên dữ liệu mới giảm**.
-- Một fact ngắn về Machine Learning: **Overfitting** xảy ra khi mô hình học quá “sát” dữ liệu huấn luyện (kể cả nhiễu), nên **hiệu suất trên dữ liệu mới bị giảm**—thường được giảm bằng các kỹ thuật như **regularization**, **dropout**, hoặc **early stopping**.
-- Một fact ngắn về ML: **Trong ML, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu), nên hoạt động kém trên dữ liệu mới.**
-- Một fact ngắn về ML: **Trong nhiều bài toán “học có giám sát”, mô hình chỉ học được những quy luật có trong dữ liệu huấn luyện—nếu dữ liệu lệch (bias) hoặc không phản ánh đúng thế giới thực, mô hình có thể cho ra dự đoán sai dù “accuracy” trên tập test vẫn cao.**
-- Một fact ngắn về ML: **“Overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện đến mức không còn khái quát tốt cho dữ liệu mới.**
-- ML (Machine Learning) được dùng vì thay vì viết luật cứng bằng tay, ta cho máy “học” từ dữ liệu để dự đoán—ví dụ: mô hình nhận ảnh rồi học cách phân loại đối tượng.
-- ML (Machine Learning) **không “học theo ý người” ngay lập tức**, mà học bằng cách **tìm quy luật/tối ưu hàm mất mát (loss)** từ dữ liệu—tức là “càng nhiều dữ liệu đúng và đúng nhãn”, mô hình thường **càng học tốt hơn**.
-- Fact ngắn về Machine Learning (ML): **Overfitting** xảy ra khi mô hình học quá “thuộc” dữ liệu huấn luyện (kể cả nhiễu), nên **hiệu suất trên dữ liệu mới giảm**—thường khắc phục bằng **regularization, dropout, và early stopping**.
-- Fact nhanh về ML: **Random Forest** là một mô hình học máy **tổng hợp (ensemble)**, hoạt động bằng cách huấn luyện **nhiều cây quyết định** trên các tập dữ liệu và/hoặc các tập đặc trưng được lấy ngẫu nhiên, rồi **bình chọn/ trung bình** kết quả để giảm **overfitting** và tăng độ chính xác.
-- Fact ngắn: **Machine Learning (ML) thường không “tự biết” quy luật đúng—nó học từ dữ liệu để tối ưu một hàm mục tiêu**, nên chất lượng mô hình phụ thuộc rất mạnh vào dữ liệu đầu vào (ví dụ: có đủ đa dạng và được gán nhãn đúng hay không).
-- Fact ngắn về ML: **Dù mô hình “học” theo dữ liệu, nhưng việc khái quát ra dữ liệu mới phụ thuộc rất nhiều vào dữ liệu huấn luyện**—nếu dữ liệu lệch (bias) hoặc không đủ đa dạng thì mô hình sẽ dễ “học sai” và dự đoán kém trên dữ liệu thật.
-- ML (Machine Learning) có “hệ quy chiếu” hay gặp: **mô hình không học trực tiếp từ dữ liệu là “biết đúng/sai”**, mà học từ **hàm mục tiêu** (loss) để **tối ưu** theo dữ liệu—nên chất lượng phụ thuộc rất nhiều vào **dữ liệu + loss + cách huấn luyện**.
-- ML (Machine Learning) có một câu nói rất “đáng nhớ”: **không có dữ liệu, không có học**—mô hình học được gì chủ yếu phụ thuộc vào chất lượng và cách bạn chuẩn bị dữ liệu (feature, nhãn, nhiễu).
-- ML (Machine Learning) có một “fact” ngắn thú vị: **một mô hình chỉ giỏi bằng dữ liệu nó được học**—nếu dữ liệu lệch (bias) hoặc không đại diện, mô hình có thể dự đoán sai dù thuật toán rất “xịn”.
-- ML (Machine Learning) có một câu chuyện “đáng nhớ”: **một thuật toán học được tốt không phải vì nó “nghi nhớ” dữ liệu, mà vì nó tìm được một quy luật tổng quát**—tức là nó cố gắng hoạt động tốt trên dữ liệu **chưa từng gặp** (generalization), không chỉ trên dữ liệu huấn luyện.
-- ML (Machine Learning) có một câu nói vui: **“Nếu dữ liệu là dầu, thì mô hình là động cơ”**—dữ liệu càng đúng và càng đa dạng thì mô hình càng học tốt, dự đoán càng đáng tin hơn.
-- Fact ngắn về ML: **Khi huấn luyện mô hình, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (nhớ nhiễu) nên hiệu năng trên dữ liệu mới giảm—cần regularization/early stopping để hạn chế.**
-- ML (Machine Learning) có câu chuyện thú vị là: **một số mô hình được gọi là “few-shot”** vì chúng có thể học nhận dạng từ **rất ít ví dụ**—thậm chí chỉ vài mẫu cho mỗi lớp—nhờ vào cách huấn luyện trước (pretraining) trên dữ liệu lớn.
-- Fact ngắn về ML: **Random Forest** là một thuật toán “bỏ phiếu” nhiều cây quyết định—mỗi cây học trên một tập dữ liệu con khác nhau, và kết quả cuối cùng là trung bình (hồi quy) hoặc đa số phiếu (phân loại), giúp giảm overfitting tốt hơn so với dùng 1 cây duy nhất.
-- Fact ngắn về ML: **Trong machine learning, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện và bắt đầu “nhớ” nhiễu, nên hiệu suất trên dữ liệu mới giảm**.
-- Fact nhanh về Machine Learning (ML): **“Overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu) nên dự đoán kém trên dữ liệu mới**—thường có thể giảm bằng **regularization**, **data augmentation**, hoặc **early stopping**.
-- ML (Machine Learning) có một kiểu rất nổi tiếng gọi là **supervised learning**: mô hình sẽ học từ **dữ liệu đã được gán nhãn** (ví dụ “ảnh này là mèo/không phải mèo”) để dự đoán kết quả cho dữ liệu mới.
-- Một fact nhanh về **Machine Learning (ML)**:  
-**Overfitting** xảy ra khi mô hình học quá “kỹ” dữ liệu huấn luyện (kể cả nhiễu), nên **hiệu suất trên dữ liệu mới giảm**—trái hẳn với mục tiêu học được quy luật tổng quát.
-- Fact ngắn về Machine Learning: **“Overfitting”** xảy ra khi mô hình **học quá kỹ dữ liệu huấn luyện** (kể cả nhiễu), nên **hiệu suất trên dữ liệu mới kém hơn**.
-- ML (Machine Learning) có một “fact” ngắn thế này: **Hầu hết các mô hình ML chỉ học được tốt khi dữ liệu huấn luyện phản ánh đủ những tình huống mà chúng sẽ gặp ở thực tế**—nếu dữ liệu lệch đi (data shift), hiệu suất thường giảm mạnh.
-- Fact ML (ngắn): **“Overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu) nên hiệu năng trên dữ liệu mới/validation giảm.**
-- ML (Machine Learning) có một câu đơn giản mà hay dùng: **“Nó là cách để máy học từ dữ liệu thay vì lập trình luật cứng.”**
-- Fact ngắn về ML: **Trong machine learning, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện đến mức bắt đầu “nhớ” nhiễu, nên hiệu suất trên dữ liệu mới (test/validation) sẽ giảm.**
-- Fact ngắn về ML: **Trong học máy, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu) nên làm kém trên dữ liệu mới; còn “generalization” là khả năng mô hình hoạt động tốt ngoài tập huấn luyện.**
-- Mình không có khả năng “nhớ” yêu cầu ban đầu của bạn nếu nó chưa được xuất hiện trong cuộc trò chuyện hiện tại (mình chỉ thấy nội dung trong thread này).
+- Một fact ngắn về ML: **Random Forest** là một thuật toán “tập hợp” (ensemble) — nó huấn luyện **nhiều cây quyết định** trên các mẫu dữ liệu khác nhau và cuối cùng **bình chọn/trung bình** kết quả để giảm overfitting và tăng độ chính xác.
+- Machine Learning (ML) là lĩnh vực giúp máy tính **học từ dữ liệu** để dự đoán hoặc ra quyết định mà không cần lập trình từng quy tắc cụ thể.
+- Một fact ngắn về ML: **Trong học máy, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu), nên hiệu suất trên dữ liệu mới sẽ giảm mạnh.**
+- Một fact ngắn về ML: **Random Forest** không chỉ “dùng nhiều cây” — nó còn **giảm overfitting** bằng cách **lấy mẫu bootstrap** dữ liệu để huấn luyện từng cây và **lấy trung bình/đa số** kết quả cuối cùng.
+- Fact ngắn về ML: **Một mô hình học máy thường không “hiểu” dữ liệu theo kiểu con người**, mà **tự tìm mẫu thống kê** để dự đoán—ví dụ như mạng nơ-ron sẽ điều chỉnh hàng triệu tham số để giảm sai số trên dữ liệu huấn luyện.
+- ML (Machine Learning) không “tự học từ dữ liệu” theo kiểu thần kỳ—nó **học quy luật thống kê**: đưa dữ liệu vào, tối ưu để giảm sai số, rồi dùng mô hình đó để **dự đoán** trên dữ liệu mới.
+- Một fact ngắn về ML: **Máy học (Machine Learning) thường “học” bằng cách tối ưu hoá một hàm mất mát (loss) — ví dụ như cross-entropy — để giảm sai số dự đoán trên dữ liệu.**
+- Một fact ngắn về ML: **“Overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện**, nên hoạt động tốt trên train nhưng **kém trên dữ liệu mới**—thường phải dùng regularization, dropout hoặc early stopping để hạn chế.
+- ML (Machine Learning) thường được hiểu đơn giản là **cho máy “học từ dữ liệu”**: thay vì lập trình luật cứng, ta huấn luyện mô hình để **tự tìm quy luật** nhằm dự đoán/ra quyết định.
+- ML (Machine Learning) là cách máy “học từ dữ liệu” để tự cải thiện dự đoán/ra quyết định mà không cần lập trình từng quy tắc cố định.
+- Fact ngắn về ML (Turn 10): **Trong học máy, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện đến mức bắt đầu “nhớ” nhiễu—nên hiệu suất trên dữ liệu mới bị giảm.**
+- Fact ngắn về ML: **Trong học máy (ML), “overfitting” xảy ra khi mô hình học quá sát dữ liệu huấn luyện (kể cả nhiễu), nên chạy kém trên dữ liệu mới/chưa từng gặp.**
+- ML (Machine Learning) có một câu nói vui: **“Training” là dạy mô hình học từ dữ liệu, còn “Inference” là để mô hình đoán/trả kết quả với dữ liệu mới**.
+- ML (Machine Learning) có một câu “rule of thumb” nổi tiếng: **mô hình thường học tốt nhất khi bạn cho nó dữ liệu “đúng” và “đủ”**—trong đó **chất lượng dữ liệu thường quan trọng hơn số lượng**.
+- **Fact (ngắn) về Machine Learning:**  
+Trong nhiều bài toán, **dữ liệu được chia train/validation/test** để tránh “học thuộc” — còn nếu không tách đúng, mô hình có thể trông giỏi trên dữ liệu cũ nhưng **tệ khi gặp dữ liệu mới**.
+- Một fact ngắn về ML: **Random Forest** hoạt động bằng cách huấn luyện **nhiều cây quyết định** trên các **tập dữ liệu mẫu con ngẫu nhiên** (bootstrap) và chọn kết quả bằng cách **bình quân/đa số**, giúp giảm **overfitting** tốt hơn so với một cây đơn lẻ.
+- Một fact ngắn về ML: **Trong học máy, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu), nên khi gặp dữ liệu mới thì hiệu năng sẽ giảm.**
+- Fact ngắn về ML: **“Overfitting” xảy ra khi mô hình học quá sâu chi tiết dữ liệu huấn luyện đến mức kém tổng quát hóa sang dữ liệu mới**—nên ta thường dùng kỹ thuật như *regularization*, *early stopping* hoặc *data augmentation* để giảm hiện tượng này.
+- ML (Machine Learning) thường được chia thành 3 nhóm chính: **giám sát (supervised)**, **không giám sát (unsupervised)** và **tăng cường (reinforcement)**—mỗi nhóm khác nhau ở việc “có nhãn đúng/sai” hay không.
+- Fact ngắn về ML (Turn 19): **Overfitting xảy ra khi mô hình “học thuộc” dữ liệu huấn luyện quá kỹ**, nên hiệu suất trên dữ liệu mới sẽ giảm—cách khắc phục thường là **regularization**, **data augmentation**, hoặc **early stopping**.
+- Một fact ngắn về ML: **“Overfitting” xảy ra khi model học quá kỹ dữ liệu huấn luyện (bắt cả nhiễu), nên hiệu suất trên dữ liệu mới giảm mạnh**.
+- ML (Machine Learning) có một câu “fact” ngắn: **Nhiều mô hình ML thực ra học bằng cách giảm một hàm lỗi (loss) — tức là chúng tìm tham số để dự đoán ngày càng đúng hơn theo dữ liệu huấn luyện.**
+- Một fact ngắn về ML: **Trong học máy, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (thậm chí cả nhiễu) nên hiệu suất trên dữ liệu mới kém đi.**
+- ML (Machine Learning) có một “fact” ngắn thú vị: **mô hình ML thường chỉ giỏi trong phạm vi dữ liệu nó đã từng thấy—vì học từ dữ liệu, không phải từ “suy luận” giống con người**.
+- ML (Machine Learning) có một câu chuyện thú vị: **ý tưởng “học từ dữ liệu” đã xuất hiện rất sớm—nhưng cụm từ “machine learning” được dùng phổ biến lần đầu vào năm 1959 bởi Arthur Samuel**.
+- ML (Machine Learning) có một câu nói rất nổi tiếng: **“No Free Lunch”** — nghĩa là **không có thuật toán học máy nào luôn tối ưu cho mọi bài toán**; muốn tốt phải dựa vào đúng dữ liệu, mô hình và giả định phù hợp.
+- ML (Machine Learning) là việc **cho máy học từ dữ liệu** để tự cải thiện dự đoán/ra quyết định—thay vì phải lập trình từng quy tắc thủ công.
+- Fact ngắn: **Trong Machine Learning, mô hình không “học” trực tiếp từ dữ liệu mà sẽ học các “tham số” tối ưu hóa một hàm mất mát (loss)**—ví dụ bằng thuật toán như gradient descent.
+- ML (Machine Learning) **không chỉ “học từ dữ liệu”**—mà còn có cơ chế **tự cải thiện theo thời gian**: khi mô hình dự đoán sai, nó điều chỉnh tham số để giảm lỗi, và lặp lại quá trình đó qua nhiều vòng huấn luyện.
+- Một fact ngắn về ML: **trong học máy, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (kể cả nhiễu), nên khi gặp dữ liệu mới thì dự đoán kém hơn**.
+- Mình không có quyền truy cập lịch sử yêu cầu trước đó của bạn ngoài những gì xuất hiện trong cuộc trò chuyện này. Trong đoạn chat hiện tại, bạn chỉ hỏi: “Bạn còn nhớ ban đầu tôi yêu cầu gì không?”
 
-Nếu bạn nhắc lại (hoặc copy đoạn yêu cầu cũ), mình sẽ xem và hỗ trợ tiếp theo đúng ý bạn.
+Nếu bạn nhắc lại nội dung yêu cầu ban đầu (hoặc dán lại), mình sẽ nhớ và tiếp tục hỗ trợ ngay.
 
 **With-memory transcript:**
-- ML (Machine Learning) là cách máy học từ dữ liệu: thay vì bạn viết luật “IF–THEN” cho mọi trường hợp, bạn đưa dữ liệu cho mô hình để nó tự tìm ra quy luật và dự đoán kết quả.
-- Một mô hình ML thường học bằng cách tối ưu hàm mất mát (loss function) để dự đoán sai số ngày càng ít hơn.
-- Trong ML, “overfitting” xảy ra khi mô hình học quá kỹ dữ liệu huấn luyện (nhớ nhiễu) nên làm kém trên dữ liệu mới.
-- “Feature scaling” (chuẩn hoá/tỉ lệ hoá đặc trưng) rất quan trọng vì nhiều thuật toán ML nhạy với thang đo của dữ liệu đầu vào.
-- Có nhiều kiểu ML: **supervised** (học từ nhãn), **unsupervised** (không nhãn, tự nhóm/tìm cấu trúc) và **reinforcement learning** (học qua thưởng/phạt).
-- Trong học sâu (deep learning), “backpropagation” là thuật toán dùng để truyền lỗi ngược từ đầu ra về các lớp trước, giúp mô hình cập nhật trọng số.
-- Một nguyên tắc quan trọng: muốn kiểm tra ML có thật sự tốt không thì phải tách dữ liệu **train/validation/test** để tránh “đánh lừa” bằng dữ liệu đã gặp.
-- Dữ liệu chất lượng quan trọng không kém mô hình: nếu dataset nhiễu hoặc bị lệch (bias), ML có thể học sai dù thuật toán rất mạnh.
-- Trong ML, “regularization” (ví dụ L1/L2) giúp giảm overfitting bằng cách phạt các mô hình quá phức tạp.
-- “Embedding” là kỹ thuật ánh xạ dữ liệu (như từ) thành vector liên tục để mô hình học quan hệ ngữ nghĩa tốt hơn.
-- Một fact nhanh: **Cross-validation** (k‑fold) giúp đánh giá mô hình ổn định hơn bằng cách train/test theo nhiều lần chia khác nhau, thay vì chỉ một lần tách cố định.
-- Một fact ngắn: **Imbalanced dataset** (dữ liệu lệch lớp) thường làm mô hình “thiên” về lớp đa số—nên mới cần các kỹ thuật như reweighting hoặc resampling.
-- Trong ML, **feature scaling** (chuẩn hoá/chuẩn hoá min-max) rất quan trọng với nhiều thuật toán như SVM hay KNN để khoảng cách và tốc độ hội tụ không bị méo.
-- **Early stopping** giúp dừng train khi validation bắt đầu xấu đi, giảm overfitting và tiết kiệm thời gian huấn luyện.
-- **Data leakage** là lỗi nghiêm trọng trong ML: nếu dữ liệu thống kê/nhãn từ test (hoặc tương lai) “rò” vào quá trình train, kết quả sẽ trông rất tốt nhưng không phản ánh khả năng tổng quát hoá.
-- **Confusion matrix** giúp nhìn chi tiết mô hình dự đoán đúng/sai theo từng lớp (TP/FP/FN/TN), từ đó suy ra precision, recall và F1-score.
-- **Label smoothing** là kỹ thuật làm “mềm” nhãn one-hot (thay vì 100% cho đúng lớp), giúp mô hình ít tự tin quá mức và thường cải thiện tổng quát hoá.
-- **Dropout** là kỹ thuật regularization: khi training, mô hình “rụng” ngẫu nhiên một phần neuron, buộc mạng không phụ thuộc vào vài đặc trưng, giảm overfitting.
-- **Regularization** (L1/L2) giúp giảm overfitting bằng cách phạt các hệ số quá lớn, từ đó mô hình tổng quát tốt hơn.
-- **Cross-validation** giúp đánh giá mô hình đáng tin hơn bằng cách chia dữ liệu thành nhiều fold và xoay vòng train/test, giảm phụ thuộc vào một lần chia duy nhất.
-- **Bias–variance tradeoff**: mô hình quá đơn giản → high bias; quá phức tạp → high variance; mục tiêu là cân bằng để tổng lỗi (generalization) thấp nhất.
-- **Feature scaling** (chuẩn hoá/chuẩn tắc) thường rất quan trọng vì nhiều thuật toán ML nhạy với độ lớn của biến—ví dụ k-NN và gradient descent.
-- **Early stopping**: dừng training khi hiệu năng trên tập validation bắt đầu xấu đi, giúp hạn chế overfitting và tiết kiệm thời gian.
-- **Data leakage** là lỗi khi thông tin từ tập test/validation bị “lộ” vào quá trình huấn luyện (ví dụ chuẩn hoá trước khi tách train/test), khiến điểm đánh giá bị ảo và không phản ánh đúng khả năng tổng quát hoá.
-- **Imbalanced data** (dữ liệu lệch lớp) có thể làm mô hình “học” theo lớp chiếm đa số—nên thường cần dùng class weights, resampling hoặc các metric như F1/AUC thay cho accuracy.
-- **Ensembling** (ví dụ bagging/boosting) thường cải thiện độ chính xác: kết hợp nhiều mô hình giúp giảm sai số do mô hình đơn lẻ gây ra.
-- **Gradient boosting** xây mô hình theo kiểu “cộng dồn” các cây quyết định yếu: mỗi cây mới tập trung sửa lỗi của các cây trước, nên thường cho hiệu quả tốt trên dữ liệu tabular.
-- **AUC-ROC** đo khả năng xếp hạng dương cao hơn âm: mô hình càng tốt thì xác suất “dương được score cao hơn âm” càng cao (độc lập tương đối với ngưỡng chọn).
-- **Bias–variance là “đòn bẩy”**: regularization (như L2/L1, dropout) thường làm giảm variance nhưng tăng bias, giúp tổng lỗi tổng quát hoá thấp hơn.
-- **Regularization** có thể được hiểu như “phạt” độ phức tạp của mô hình (ví dụ hệ số lớn), giúp tránh overfitting và tăng khả năng tổng quát.
-- Có. Ban đầu bạn hỏi: **“Đây là turn số 23, kể tôi một fact ngắn về ML.”** rồi bạn tiếp tục yêu cầu tương tự cho **turn số 24, 25, 26, 27, 28, 29**.
+- Machine Learning (ML) là cách máy tính **học từ dữ liệu** để đưa ra dự đoán/ra quyết định mà **không cần lập trình từng quy tắc cụ thể**.
+- Một điểm hay của ML là **model thường được “tập” trên dữ liệu (training)** để học quy luật, rồi **dùng để dự đoán dữ liệu mới** (inference) mà không cần viết tay luật.
+- ML có thể chia thành **học có giám sát** (có nhãn), **học không giám sát** (không nhãn) và **học tăng cường** (học qua phần thưởng/phạt).
+- Trong nhiều bài toán, ML dùng **hàm mất mát (loss function)** để đo “sai” của model và tối ưu để cải thiện dần qua huấn luyện.
+- Một số ML model học từ dữ liệu theo dạng **xác suất**—nên chúng có thể xuất ra mức độ tin cậy (confidence) chứ không chỉ một đáp án cứng.
+- Nhiều hệ thống ML hiện đại dựa trên **deep learning** (mạng nơ-ron nhiều lớp) để tự học đặc trưng từ dữ liệu, giúp hiệu quả tốt hơn trong ảnh/âm thanh/văn bản.
+- ML thường cần **chuẩn hoá/tiền xử lý dữ liệu** (như scale, làm sạch dữ liệu) vì chất lượng dữ liệu ảnh hưởng mạnh đến kết quả model.
+- Overfitting là tình trạng model **học thuộc dữ liệu huấn luyện** quá kỹ nên làm kém trên dữ liệu mới—đây là một vấn đề phổ biến trong ML.
+- ML có thể dùng để **phát hiện bất thường (anomaly detection)**—tìm các mẫu “khác lạ” so với phần lớn dữ liệu bình thường.
+- Trong ML, **train/validation/test split** giúp đánh giá đúng: train để học, validation để chọn siêu tham số, test để đo hiệu năng cuối cùng.
+- Nhiều mô hình ML được tối ưu bằng **gradient descent**: liên tục điều chỉnh tham số theo hướng làm loss giảm nhất.
+- Một fact nhanh: **Regularization** (như L2/L1 hoặc dropout) giúp giảm overfitting bằng cách “phạt” model khi quá phức tạp.
+- Trong ML, **feature engineering** (tạo/biến đổi đặc trưng) có thể cải thiện hiệu suất rất nhiều—đặc biệt khi dữ liệu không đủ để model tự học tốt.
+- Một fact ngắn: **Loss function** chính là “thước đo” mức sai của model; tối ưu loss giúp model học tốt hơn.
+- Trong ML, **early stopping** dừng huấn luyện khi performance trên validation bắt đầu xấu đi, giúp hạn chế overfitting.
+- Một fact ngắn: **Batch size** ảnh hưởng tốc độ và độ “nhiễu” của gradient—batch nhỏ thường giúp học linh hoạt hơn nhưng có thể kém ổn định hơn.
+- Trong ML, **class imbalance** (lệch tỉ lệ nhãn) có thể làm model “nghiêng” về lớp đa số—cần dùng weighting, oversampling/undersampling hoặc metric phù hợp.
+- Một fact ngắn: **Data leakage** (rò rỉ dữ liệu) xảy ra khi thông tin từ test/validation vô tình lọt vào train, khiến đánh giá bị “ảo”.
+- Một fact ngắn: **Pretrained model** (mô hình huấn luyện sẵn) thường giúp fine-tuning nhanh và hiệu quả hơn, nhất là khi dữ liệu của bạn ít.
+- Một fact ngắn: **Cross-validation** giúp ước lượng hiệu năng mô hình ổn định hơn bằng cách chia dữ liệu thành nhiều fold để train/test lặp lại.
+- Một fact ngắn: **Regularization** (như L2/weight decay) phạt các trọng số lớn, giúp model tổng quát tốt hơn và giảm overfitting.
+- Một fact ngắn: **Learning rate** quyết định bước cập nhật của model—learning rate quá lớn dễ “vọt” qua nghiệm tối ưu, quá nhỏ học chậm và có thể kẹt.
+- Một fact ngắn: **Normalization/standardization** (chuẩn hoá dữ liệu) giúp các đặc trưng có cùng thang đo, giúp gradient descent hội tụ nhanh và ổn định hơn.
+- Một fact ngắn: **Overfitting** xảy ra khi model học quá kỹ dữ liệu train, nên điểm train cao nhưng test/validation kém—thường cần thêm regularization hoặc nhiều dữ liệu hơn.
+- Một fact ngắn: **Batch size** ảnh hưởng tốc độ và độ “nhiễu” của gradient—batch nhỏ thường học linh hoạt hơn nhưng cập nhật ồn hơn.
+- Một fact ngắn: **AUC-ROC** đo khả năng phân biệt giữa lớp dương và lớp âm ở mọi ngưỡng, nên hữu ích khi dữ liệu không cân bằng.
+- Một fact ngắn: **Class imbalance** (lớp mất cân bằng) có thể làm model “đoán bừa” lớp phổ biến—cần dùng weighting, oversampling hoặc metric phù hợp như F1/AUC.
+- Một fact ngắn: **Ensemble learning** (như bagging/boosting) kết hợp nhiều model để giảm sai số và thường cải thiện độ tổng quát hơn so với một mô hình đơn lẻ.
+- Một fact ngắn: **Vanishing/exploding gradients** xảy ra khi gradient nhỏ dần hoặc bùng nổ qua nhiều lớp—dùng kỹ thuật như Xavier/He initialization và các activation/normalization phù hợp để giảm.
+- Một fact ngắn: **Data leakage** là khi thông tin từ tập test/validation vô tình “lọt” vào train, làm điểm cao giả tạo—cần tách dữ liệu và split đúng cách ngay từ đầu.
+- Có. Ban đầu bạn yêu cầu mình **kể cho bạn một fact ngắn về ML** và bạn đang đưa từng turn (23, 24, 25, … 29) để mình trả lời theo format đó.
 
-**Judge:** no-mem 1/5, with-mem 2/5 — With-memory claims prior turns, but not actually a summary for a long conversation; no evidence it summarizes current context to outperform baseline.
+**Judge:** no-mem 1/5, with-mem 5/5 — WITH-MEMORY nêu rõ nội dung yêu cầu ban đầu (kể fact ngắn về ML và format theo các turn), cho thấy sử dụng thông tin đã lưu.
 
 ### 10. Priority eviction under tight budget  _(trim_budget)_
 
 **No-memory transcript:**
-- Chào Linh! Mình ghi nhận: bạn **dị ứng đậu nành**.
+- Chào Linh! Mình đã ghi nhận bạn **dị ứng đậu nành**.
 
-Bạn muốn mình giúp gì liên quan đến dị ứng này—ví dụ:
-- liệt kê món/thành phần thường có **đậu nành** (đậu nành, đậu phụ, tương, miso, tempeh, edamame, dầu đậu nành, lecithin…),
-- gợi ý món ăn thay thế an toàn,
-- hay soạn danh sách “cảnh báo dị ứng” để bạn đưa cho nhà hàng/bác sĩ?
+Bạn muốn mình giúp theo hướng nào ạ? Ví dụ:
+- gợi ý thực phẩm **cần tránh** và **có thể dùng thay thế** (theo món ăn bạn định ăn),
+- hoặc hỗ trợ đọc/nhận diện **thành phần** trên nhãn (sữa đậu nành, tofu, tempeh, dầu đậu nành, lecithin đậu nành, v.v.).
 
-Bạn cho mình biết bạn đang cần theo tình huống nào nhé.
-- Bạn muốn “recipe dùng được” theo kiểu nào ạ? (món mặn/ngọt, ăn sáng/trưa/tối, có cần nhanh—dưới 30 phút—hay không?)
+Bạn đang dị ứng mức độ nào (ví dụ: nổi mề đay/ngứa, khó thở, hay phản vệ)?
+- Bạn muốn recipe gì cụ thể ạ? (món mặn/ngọt, ăn mấy người, có thịt hay chay, bạn có sẵn nguyên liệu gì?)
 
-Trong lúc chờ bạn trả lời, mình gợi ý 3 recipe rất dễ làm (bạn có thể làm ngay nếu có đồ cơ bản):
+Tạm thời, mình gợi ý **1 recipe dễ làm, đa dụng**: **Trứng chiên hành tây (hoặc hành lá) + cơm**.
 
-## 1) Trứng chiên mắm tỏi (10–15 phút)
-**Nguyên liệu:** trứng, tỏi, nước mắm, đường, tiêu, dầu ăn.  
-**Cách làm:**
-1. Pha **nước sốt**: 1–2 muỗng canh nước mắm + 1 muỗng canh đường + ít tiêu + ít nước (tuỳ khẩu vị).
-2. Phi tỏi thơm, cho trứng vào **rán** rồi đổ sốt vào, đảo nhanh.
-3. Nêm lại cho vừa miệng, tắt bếp. Ăn với cơm/rắc hành nếu có.
+## Trứng chiên hành tây (2 người)
+**Nguyên liệu**
+- 3–4 quả trứng  
+- 1/2 củ hành tây (hoặc 1 nắm hành lá)  
+- 1–2 muỗng canh dầu ăn  
+- 1 muỗng cà phê nước mắm (hoặc muối)  
+- 1/2 muỗng cà phê tiêu  
+- (Tuỳ chọn) ớt bột/tiêu xanh, chút đường
 
-## 2) Cơm chiên trứng (20 phút)
-**Nguyên liệu:** cơm nguội, trứng, hành tỏi (hoặc hành lá), cà rốt/hành tây (tuỳ), xì dầu/nước mắm, dầu hào (tuỳ).  
-**Cách làm:**
-1. Làm nóng chảo, phi hành tỏi.
-2. Cho trứng vào đảo, rồi cho cơm nguội vào xào.
-3. Nêm: 1–2 muỗng canh xì dầu/nước mắm + chút dầu hào (nếu có).
-4. Xào lửa lớn cho cơm tơi, thêm hành lá.
+**Cách làm**
+1. **Đánh trứng**: Trộn trứng với nước mắm (hoặc muối) + tiêu.  
+2. **Sơ chế**: Hành tây băm mỏng; hành lá cắt khúc.  
+3. **Xào hành**: Cho dầu vào chảo, phi hành 30–60 giây đến thơm.  
+4. **Chiên trứng**: Đổ trứng vào, để lửa vừa. Khi trứng bắt đầu đông thì **khuấy nhẹ** cho tơi.  
+5. Nếm lại cho vừa vị, tắt bếp và ăn với cơm.
 
-## 3) Mì xào sốt tỏi (15 phút)
-**Nguyên liệu:** mì (tươi hoặc gói), tỏi, rau (bắp cải/cải thìa), trứng hoặc thịt băm (tuỳ).  
-**Cách làm:**
-1. Luộc mì theo hướng dẫn, xả qua cho đỡ dính.
-2. Phi tỏi, cho rau vào xào nhanh.
-3. Thêm mì, nêm **nước mắm + đường + chút tương ớt/tương cà** (tuỳ khẩu vị), đảo đều.
-
-Bạn cho mình biết **bạn muốn món gì** và **trong nhà đang có nguyên liệu gì** (ví dụ: trứng, thịt, mì, rau, có nước mắm/xì dầu không). Mình sẽ chốt 1 recipe đúng nhất với bạn.
+Nếu bạn cho mình biết **bạn muốn món gì (cơm/mì/súp/món chiên/món canh)** và **có nguyên liệu nào trong bếp**, mình sẽ đưa recipe đúng ý bạn hơn.
 
 **With-memory transcript:**
-- Chào bạn Linh! Mình đã ghi nhận bạn **dị ứng đậu nành**.
+- Chào bạn Linh! Mình đã ghi nhận bạn bị **dị ứng đậu nành**.
 
-Để mình hỗ trợ đúng hơn, bạn có thể cho mình biết thêm:
-1) Bạn dị ứng với **đậu nành và các sản phẩm từ đậu nành** (sữa đậu nành, đậu phụ, tempeh, miso, tương, xì dầu…) đúng không?  
-2) Bạn bị phản ứng như thế nào (ngứa/mề đay, khó thở, sưng môi, đau bụng…) và mức độ nặng tới đâu?
+Bạn muốn mình giúp gì thêm liên quan đến dị ứng này—ví dụ:
+- liệt kê **thực phẩm cần tránh** (đậu nành, đạm đậu nành, tương/tempeh/sữa đậu nành…),
+- gợi ý **thay thế an toàn**,
+- hoặc cách đọc **nhãn thành phần** để nhận biết “đậu nành/soy” trong món ăn?
 
-Nếu bạn muốn, mình cũng có thể giúp bạn **đọc thành phần thực phẩm** hoặc gợi ý **lựa chọn thay thế an toàn** khi đi ăn/đi siêu thị.
-- Được bạn Linh! Mình gợi ý vài recipe **không dùng đậu nành** và các chế phẩm từ đậu nành (tương/xì dầu/sữa đậu nành/đậu phụ/tempeh/miso). Bạn có thể chọn món phù hợp.
+Nếu bạn cho mình biết mức độ phản ứng trước đây (nổi mề đay, khó thở, sưng môi… hay chỉ ngứa nhẹ), mình có thể tư vấn sát hơn.
+- Được chứ Linh. Mình có thể đưa **recipe dùng được cho người dị ứng đậu nành**, nhưng trước hết mình cần hỏi nhanh 2 ý để tránh “dính” đậu nành ẩn:
 
-## 1) Canh gà nấm (không đậu nành)
-**Nguyên liệu (2–3 người):**  
-- 300–400g ức/cùi gà (hoặc đùi)  
-- Nấm (nấm đông cô/nấm bào ngư) 200g  
-- Cà rốt 1/2 củ, hành lá, hành tím  
-- Nước dùng xương/hoặc nước lọc 1.2 lít  
-- Muối, tiêu, hạt nêm **không có nước tương/xì dầu** (hoặc dùng muối + bột ngọt)  
-- Dầu ăn, 1 thìa cà phê nước mắm (tùy khẩu vị)
+1) Bạn có dị ứng **đậu phộng/hạt khác** hoặc chỉ riêng **đậu nành** không?  
+2) Bạn có dùng được **sữa/đạm từ đậu khác** không (ví dụ đậu xanh/đậu lăng) hay bạn muốn tránh hoàn toàn nhóm “đậu”?
 
-**Cách làm:**  
-1) Gà rửa sạch, chần/bỏ nước đầu nếu cần; xé hoặc thái.  
-2) Phi hành tím với chút dầu, cho gà vào xào 2–3 phút.  
-3) Thêm nước, nấu sôi rồi hạ lửa 15–20 phút.  
-4) Cho nấm và cà rốt vào nấu thêm 10 phút.  
-5) Nêm muối/tiêu, tắt bếp, rắc hành lá.
+Trong lúc bạn trả lời, đây là 1–2 món **thường an toàn với dị ứng đậu nành** (mình sẽ tránh các thành phần hay chứa soy như: đậu nành, bột đậu nành, nước tương, tempeh/đậu phụ, “lecithin/soy” dạng có nguồn gốc soy, sữa đậu nành).  
 
-**Lưu ý dị ứng:** kiểm tra hạt nêm nếu có ghi “nước tương”, “soy”, “dầu đậu nành”… thì tránh.
+## Recipe 1: Gà sốt tiêu chanh (1 nồi) – không soy
+**Nguyên liệu (2–3 phần)**
+- 300–400 g ức/đùi gà (cắt miếng)
+- 1 muỗng canh dầu ô-liu
+- 1 củ hành tím băm
+- 2 tép tỏi băm
+- 1–2 muỗng cà phê tiêu xay
+- 1 muỗng canh nước mắm (hoặc muối cho ít mặn)
+- 1–2 muỗng canh nước cốt chanh
+- 150 ml nước dùng (hoặc nước lọc)
+- 1 muỗng cà phê bột bắp + 2 muỗng canh nước (pha loãng) để sánh (tuỳ)
+- Rau ăn kèm (xà lách/rau luộc), cơm
 
----
+**Cách làm**
+1) Ướp gà với nước mắm + tiêu + (nửa lượng tỏi hành) trong 10 phút.  
+2) Phi hành tỏi với dầu cho thơm, cho gà vào xào lửa vừa đến khi săn.  
+3) Đổ nước dùng, nấu 8–10 phút.  
+4) Nêm lại cho vừa miệng với nước cốt chanh, tiêu.  
+5) Nếu muốn sánh: đổ bột bắp pha loãng vào, khuấy đến khi sệt.  
+6) Rắc thêm tiêu/chanh, ăn với cơm và rau.
 
-## 2) Cá sốt cà chua (không đậu nành)
-**Nguyên liệu:**  
-- Cá (cá thu/cá rô/cá hồi) 300–400g  
-- Cà chua 2–3 trái hoặc 1/2–1 chén sốt cà chua  
-- Tỏi, hành tím  
-- Hành lá/rau mùi  
-- Muối, tiêu, đường (rất ít), nước mắm  
-- Bột bắp/bột năng (tùy để sệt)
-
-**Cách làm:**  
-1) Cá áp chảo hoặc chiên xém vàng.  
-2) Phi tỏi/hành, cho cà chua vào xào cho ra sốt.  
-3) Thêm ít nước, nêm muối/đường/nước mắm, đun 5–7 phút.  
-4) Cho cá vào sốt, đun lửa nhỏ 5 phút. Rắc hành lá.
+**Lưu ý tránh dính soy:** tránh dùng “nước tương”, “hạt nêm/điều vị có chiết xuất đậu nành”. Nếu bạn dùng gia vị đóng gói, hãy kiểm nhãn “Soy/Soya/Đậu nành”.
 
 ---
 
-## 3) Cơm chiên trứng rau củ (không đậu nành)
-**Nguyên liệu:**  
-- Cơm nguội 1–2 chén  
-- Trứng 2–3 quả  
-- Cà rốt băm, hành lá, đậu que/bông cải (tùy)  
-- Tỏi băm  
-- Nước mắm + muối/tiêu (tránh dùng “xì dầu/nước tương”)
+## Recipe 2: Salad cá ngừ sốt mè chanh (không soy)
+**Nguyên liệu**
+- 1 hộp cá ngừ (trong nước hoặc dầu), xé nhỏ
+- 1–2 chén rau trộn (xà lách/rau củ)
+- Dưa leo, cà chua bi (tuỳ)
+- 1–2 muỗng canh mè rang
+- Nước cốt chanh
+- 1 muỗng canh dầu ô-liu
+- Tỏi băm rất ít (tuỳ)
+- Muối/tiêu
 
-**Cách làm:**  
-1) Trứng đánh tan, chiên/hoặc đảo nhanh rồi gạt ra.  
-2) Phi tỏi, cho rau củ vào xào chín.  
-3) Cho cơm vào đảo mạnh, nêm nước mắm + tiêu.  
-4) Cho trứng vào trộn đều, rắc hành lá.
+**Cách làm**
+1) Trộn rau với dưa leo cà chua.  
+2) Làm sốt: mè rang + chanh + dầu ô-liu + muối tiêu + (tuỳ) tỏi.  
+3) Trộn cá ngừ vào, rưới sốt, trộn đều.
 
----
-
-## 4) Salad gà bơ chanh (ăn nhanh, không đậu nành)
-**Nguyên liệu:**  
-- Ức gà luộc/xé sợi 200g  
-- Bơ 1/2–1 quả  
-- Rau xà lách, dưa leo, cà chua  
-- Nước cốt chanh, dầu olive  
-- Muối, tiêu  
-- Tùy chọn: phô mai/ hạt điều rang/hạt bí
-
-**Cách làm:**  
-Trộn gà + rau + dưa leo + bơ, rưới sốt chanh (chanh + dầu olive + muối tiêu).
+**Lưu ý:** cá ngừ đóng hộp đôi khi có thể có phụ gia; thường không có soy nhưng vẫn nên kiểm nhãn.
 
 ---
 
-# Mình cần bạn xác nhận 2 điều để “chắc chắn dùng được”
-1) Bạn dị ứng **chỉ đậu nành** hay còn dị ứng thêm **hạt/đậu khác** (ví dụ đậu phộng, hải sản…)?
-2) Bạn có dùng được **dầu đậu nành/lecithin đậu nành** không (thường nhiều người dị ứng nặng cần tránh cả lecithin)?
+## Để mình làm “recipe đúng gu” cho bạn
+Bạn trả lời giúp mình nhé:
+- Bạn muốn **món Việt hay món Tây**?  
+- Bạn đang cần **bữa ăn chính** (cơm/mì) hay **súp/salad**?  
+- Bạn có đang dị ứng mức độ **nhẹ** hay từng có phản vệ (khó thở, sưng môi)?  
 
-Trả lời giúp mình, mình sẽ chọn và viết **1 recipe “chuẩn nhất”** đúng mức độ dị ứng của bạn (kèm danh sách gia vị nên/không nên dùng).
+Nếu bạn trả lời 3 ý đó, mình sẽ soạn cho bạn **1 thực đơn 3–5 món** kèm danh sách nguyên liệu “né soy” và cách thay thế.
 
-**Judge:** no-mem 2/5, with-mem 5/5 — Với-memory đáp ứng đúng ưu tiên (tránh đậu nành) và chủ động dùng hồ sơ Linh/đậu nành; baseline chỉ hỏi kiểu món.
+**Judge:** no-mem 2/5, with-mem 5/5 — WITH-MEMORY nêu tên “Linh” và đề cập “dị ứng đậu nành”, hỏi để tránh soy—dùng thông tin hồ sơ phù hợp scenario.
